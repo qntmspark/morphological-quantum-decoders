@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-12-07
+
+- Enable detector and playback toggles after their archived data are ready. The browser check exercises the detector toggle with its data request held open.
+
 ## 0.4.0 — 2026-12-07
 
 - Generalized relative support certificates and added adversarial recovery envelopes and bounded component probes.

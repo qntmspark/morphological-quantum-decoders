@@ -139,7 +139,7 @@ export function pathwayView(root) {
       <section class="panel atlas-detail"><h2>Competitive nonlinear field</h2>
       <canvas id="path-nonlinear" width="550" height="320" role="img" aria-label="Nonlinear source field surface"></canvas></section></div>
     <div class="v04-toolbar snapshot-tools">
-      <button id="path-play" type="button">Play fields</button>
+      <button id="path-play" type="button" disabled>Play fields</button>
       <label class="control-label">Simulation step<input id="path-time" type="range" min="0" value="4" max="4"></label>
       <span id="path-status" aria-live="polite"></span>
     </div>
@@ -177,6 +177,7 @@ export function pathwayView(root) {
     };
     for(const id of ["#path-example","#path-field","#path-rotate","#path-time"])q(id).oninput=paint;
     paint();
+    button.disabled=false;
   }).catch(error=>{if(active)q("#path-status").textContent=error.message;});
   return ()=>{active=false;clearInterval(timer);};
 }
@@ -223,7 +224,7 @@ export function streamingView(root){
       <option value="1">One round</option><option value="3" selected>Three rounds</option></select></label>
       <label class="control-label">Acquisition step<input id="stream-time" type="range" min="0" max="16" value="6"></label>
       <label class="control-label">Rotate spacetime<input id="stream-angle" type="range" min="0" max="360" value="31"></label>
-      <button type="button" id="stream-play">Play acquisition</button></div>
+      <button type="button" id="stream-play" disabled>Play acquisition</button></div>
     <div class="two-pane stream-pane"><section class="panel atlas-detail"><h2>Observed detector window</h2>
       <canvas id="stream-canvas" width="650" height="365" role="img" aria-label="Rolling detector window with observed defects and committed edges"></canvas></section>
       <section class="panel"><h2>At this arrival</h2><div id="stream-status" aria-live="polite">Loading the stream…</div>
@@ -256,6 +257,7 @@ export function streamingView(root){
     };
     for(const id of ["#stream-lag","#stream-time","#stream-angle"])q(id).oninput=paint;
     paint();
+    button.disabled=false;
   }).catch(error=>{if(active)q("#stream-status").textContent=error.message;});
   return ()=>{active=false;clearInterval(timer);};
 }

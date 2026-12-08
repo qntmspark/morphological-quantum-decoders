@@ -71,9 +71,19 @@ def check(url, channel):
         page.get_by_label("Matched settings").select_option("7")
         expect(page.get_by_role("heading",name="Nonlinear excitation")).to_be_visible()
         page.get_by_role("link",name="Research",exact=True).click()
-        page.get_by_role("link",name="Explore a Stim detector trajectory").click()
+        pending = []
+        def hold_case(route):
+            pending.append(route)
+
+        page.route("**/v03_detectors/circuit_case.json", hold_case)
+        with page.expect_request("**/v03_detectors/circuit_case.json"):
+            page.get_by_role("link",name="Explore a Stim detector trajectory").click()
         expect(page.get_by_role("heading",name="Detector spacetime")).to_be_visible()
-        page.get_by_role("button",name="Fallback edges shown").click()
+        fallback_toggle = page.get_by_role("button",name="Fallback edges shown")
+        expect(fallback_toggle).to_be_disabled()
+        assert len(pending) == 1
+        pending[0].continue_()
+        fallback_toggle.click()
         expect(page.get_by_role("button",name="Fallback edges hidden")).to_be_visible()
         page.get_by_role("link", name="Research", exact=True).click()
         page.get_by_role("link", name=re.compile("Reliability and risk versus coverage")).click()

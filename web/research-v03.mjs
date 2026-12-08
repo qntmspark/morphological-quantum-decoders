@@ -166,9 +166,9 @@ export function detectorExplorer(root) {
   root.innerHTML=view("Detector spacetime","A recorded Stim rotated-memory trajectory. The graph shown is the offline, graphlike decomposition used by the validated comparison.")+`
     <div class="two-pane"><section class="panel atlas-detail"><h2>Rotated surface-code memory</h2>
       <canvas id="dem-view" width="640" height="440" role="img" aria-label="Three-dimensional detector graph with local recovery and fallback edges"></canvas>
-      <label class="control-label">Rotate spacetime<input id="dem-angle" type="range" min="0" max="360" value="24"></label></section>
+      <label class="control-label">Rotate spacetime<input id="dem-angle" type="range" min="0" max="360" value="24" disabled></label></section>
     <section class="panel fields"><h2>Detector events</h2><div id="dem-data" aria-live="polite">Loading the circuit case…</div>
-      <button type="button" id="dem-fallback" aria-pressed="true">Fallback edges shown</button>
+      <button type="button" id="dem-fallback" aria-pressed="true" disabled>Fallback edges shown</button>
       <a class="button" href="./data/v03_detectors/circuit_case.json" download>Download the circuit case</a></section></div>
     <p class="page-bottom">Higher layers represent later recorded detector times. Boundary endpoints are drawn as short ticks.</p>`;
   let active=true;
@@ -208,6 +208,8 @@ export function detectorExplorer(root) {
       query("#dem-fallback").textContent=fallback?"Fallback edges shown":"Fallback edges hidden";draw();
     };
     draw();
+    query("#dem-angle").disabled=false;
+    query("#dem-fallback").disabled=false;
   }).catch(error=>{if(active)query("#dem-data").textContent=error.message;});
   return ()=>{active=false;};
 }
