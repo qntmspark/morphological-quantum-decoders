@@ -1,0 +1,9 @@
+feeds = [0.012, 0.020, 0.028, 0.036, 0.044]
+kills = [0.046, 0.051, 0.056, 0.061, 0.066]
+size = 108
+steps = 2200
+seed = 812304
+syndrome_distance = 9
+syndrome_data_p = 0.06
+syndrome_shots = 384
+syndrome_steps = 6

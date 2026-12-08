@@ -1,0 +1,7 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "rng_seed_rule": "690174 + distance + round(1000*p)",
+  "sector": "X faults only",
+  "scope": "one warmed decoder call per batch including local work, residual and fallback"
+}

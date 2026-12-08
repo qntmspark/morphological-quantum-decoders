@@ -1,0 +1,7 @@
+# Windows/Python 3.12 research run versions. Use as pip constraints.
+numpy==2.5.5
+scipy==1.18.1
+pymatching==2.4.0
+matplotlib==3.11.2
+stim==1.16.0
+pytest==9.2.0

@@ -1,11 +1,12 @@
 # Research roadmap
 
-| Stage | Implementation | Evidence required to advance |
-| --- | --- | --- |
-| 1. Foundation | Done for toric and unrotated planar graphs, physical Pauli noise, phenomenological readout noise and sectorwise MWPM | Preserve CSS invariants, match the exact small-graph oracle and verify spacetime syndromes by explicit readout differencing. Add an independent circuit-derived reference before circuit studies. |
-| 2. Local controls | Adjacent-pair rule, finite-depth damped diffusion, residual hybrids and the zero-diffusion ablation are implemented | Add an independent union–find or published signaling implementation. Record perturbations under edge-color schedule, reflections, translations, precision and depth. Assess held-out logical failures and fallback separately. |
-| 3. Excitable or anisotropic fields | Prototype one refractory front rule with explicit recovery-edge updates, then a directional variant | Match the baseline's stencil depth and document per-cell memory. Disable each ingredient separately. Preserve counterexample syndromes and compare discordant paired outcomes. |
-| 4. Repeated rounds | Keep the verified spacetime matching baseline and add a causal local decoder with temporal state | Limit visibility to available measurements, define terminal behavior and report latency per measurement round. Separate phenomenological and circuit-level results. |
-| 5. Scaling and model robustness | Extend distances, probability resolution, depolarizing bias, measurement rates and then correlated or circuit-level faults | Freeze the study plan and holdout seed before running. Report pointwise uncertainty, paired effects, enough observed failures, and sensitivity to distance range. Treat changes in finite-distance ordering as descriptive until a scaling model is supported. |
+| Evidence in v0.2 | Open question for the next run |
+| --- | --- |
+| Toric and planar CSS invariants, exact small-graph MWPM and an independent Stim circuit smoke study | Can a morphology rule use a circuit detector graph with correlated hyperedges and boundaries? |
+| Complete weight-two enumeration at distance five and a reproducible winding-loop witness | Can a local parity certificate reject the bad path before a committed edge becomes expensive to undo? |
+| Fixed-depth direct, hybrid and soft-cost comparisons through distance 25, plus an unweighted union–find reference | Can source-labeled collisions or contractible clusters compete with published message passing at matched resource budgets? |
+| Online causal state on burst and sticky-readout noise with a memoryless control | Can multiple decay scales discriminate measurement faults without delaying persistent data defects? |
+| Gray–Scott parameter grid, spectral descriptors and uniform observed decoder response across atlas cells | Do explicitly syndrome-conditioned observables vary predictively under changes in source strength, resolution, initial state and field budget? |
+| End-to-end batched runtime and paired uncertainty | Does a fused implementation at fixed precision reduce data movement and latency? |
 
-For the next comparisons, use effective failure as the primary endpoint for standalone rules and logical failure for complete decoders. For hybrids, examine paired risk and fallback fraction together. Choose the smallest sample size and range of distances from a target confidence precision and expected failure rate. Save each configuration, counts and negative outcome under a distinct run identifier.
+For the next confirmatory experiment, record the primary endpoint, holdout seed, stopping rule and resource budget before sampling. Use confidence-interval width or a prespecified sequential design, preserve the realized number of shots, and report uncertainty from both numerical integration and finite-size choices where relevant. Fit thresholds only after a justified scaling study.

@@ -1,42 +1,58 @@
 # Morphological Quantum Decoders
 
-A numerical testbed for asking whether bounded local dynamics can decode topological quantum memories or reduce the work left to minimum-weight perfect matching (MWPM). Version 0.1 implements a matched comparison of an adjacent-pair cellular automaton, a source-driven diffusion rule, and both rules followed by residual matching.
+[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [Research report](docs/research-report.md) · [Literature review](docs/literature.md) · [Design](docs/design.md)
 
-The [pilot report](docs/pilot-report.md) records results and failure cases. The [design memo](docs/design.md) specifies the code, noise and scoring models. The [literature note](docs/literature.md) places the field rule in prior work, and the [roadmap](docs/roadmap.md) defines the next experiments.
+![Numerical Gray–Scott concentrations and a curling FitzHugh–Nagumo front on periodic grids](benchmarks/morphology/banner.png)
 
-## Run the experiments
+Can nearest-neighbor classical dynamics recover information encoded in a topological quantum memory? This project compares local field rules, global matching, and hybrids on common syndrome samples. It tracks uncleared syndromes separately from logical errors, and measures whether a reduction in fallback work saves CPU time.
 
-Use Python 3.11 or later in an isolated environment. These commands assume it is active and the working directory is the repository root.
+## Quick start
+
+Use Python 3.11 or newer in a virtual environment. Run from a repository checkout.
 
 ```sh
-python -m pip install -e ".[plot,test]"
+python -m pip install -e ".[research,test]"
 python -m pytest -q
-mqd run configs/toric_pilot.toml runs/toric_pilot
-mqd run configs/toric_no_diffusion.toml runs/toric_no_diffusion
-mqd run configs/planar_smoke.toml runs/planar_smoke
-mqd plot runs/toric_pilot runs/toric_pilot/toric_comparison.svg
+mqd lab dist/lab --serve
 ```
 
-Use a new destination for each run. The checked-in [pilot CSV](benchmarks/toric_pilot/results.csv), [zero-diffusion CSV](benchmarks/toric_no_diffusion/results.csv) and [planar check CSV](benchmarks/planar_smoke/results.csv) include matching manifests with the resolved configuration, RNG, library versions, platform and hashes. Use the recorded library versions for numerical replication. Wall-clock measurements will vary.
+The local laboratory opens at `http://127.0.0.1:8765/`. Choose **Load two-fault witness** to replay a distance-five toric example where local preprocessing clears the syndrome and creates a logical error.
 
-## Models and code layout
+Run a configured simulation or regenerate the atlas:
 
-| Module | Responsibility |
+```sh
+mqd run configs/toric_pilot.toml runs/toric_pilot
+mqd plot runs/toric_pilot runs/toric_comparison.svg
+mqd atlas configs/atlas.toml runs/atlas
+python scripts/run_study.py configs/holdout.toml runs/holdout
+python scripts/run_clusters.py runs/clustering/results.csv
+python scripts/time_decoders.py runs/runtime/results.csv
+python scripts/run_online.py runs/online/results.csv
+python scripts/run_stim.py runs/stim/results.csv
+```
+
+Each command that writes an experiment requires a fresh destination. Commands for loading a syndrome, replaying a correction, and scoring the logical residual are in the [Python API guide](docs/api.md).
+
+## What the experiments found
+
+- **Clearing the syndrome can change the logical class.** Of all 1,225 two-edge faults on the distance-five torus, 20 produced a logical error after either original hybrid while ordinary minimum-weight matching (MWPM) corrected every pair.
+- **Fewer fallback calls can cost more.** In the reproduced pilot at distance 13 and 6% data noise, diffusion reduced calls to fallback matching from 98.75% to 79.58% relative to the adjacent control. Its hybrid had a 9.98% logical failure rate versus 0.78% for plain MWPM. A separate warmed test measured a paired slowdown of 7.28× versus MWPM.
+- **The direct field rules did not improve the held-out comparison.** The soft Gray–Scott cost experiment produced small differences in both directions. The morphology atlas produced different autonomous patterns with the same observed failure count across its decoder trials.
+
+The [v0.1.0 baseline](https://github.com/qntmspark/morphological-quantum-decoders/tree/v0.1.0) contains the original [pilot](docs/pilot-report.md), [ablation](benchmarks/toric_no_diffusion/results.csv) and [planar results](benchmarks/planar_smoke/results.csv). The current [research report](docs/research-report.md) includes the new protocol, archived experiments and limitations.
+
+## Platform
+
+| Area | Where to look |
 | --- | --- |
-| `codes.py` | Toric and unrotated planar CSS decoding graphs, physical-qubit ordering, binary syndrome maps, logical cuts and repeated-readout graph construction |
-| `noise.py` | Independent physical Pauli draws and phenomenological measurement flips |
-| `decoders.py` | PyMatching adapter, bounded toric stencil, adjacent-pair control and residual matching |
-| `config.py`, `experiment.py` | TOML validation, paired trials, failure accounting, uncertainty and run manifest |
-| `plot.py` | SVG or raster figure generation from the pilot CSV |
-| `tests/` | CSS and homology invariants, repeated readout, exhaustive small matching oracles, local behavior and reproducibility |
+| CSS graphs, code-capacity Pauli faults and repeated phenomenological readout | [Geometry and scoring](docs/design.md) |
+| Screened and anisotropic diffusion, Gray–Scott and excitable waves, chain recovery and soft costs | [Python API](docs/api.md) |
+| Independent circuit-level rotated surface-code reference | [Stim protocol and results](docs/research-report.md#repeated-noisy-readout-and-circuit-checks) |
+| Atlas, field descriptors and recovery comparisons | [Atlas CSV](benchmarks/morphology/atlas.csv) and [atlas settings](configs/atlas.toml) |
+| Browser worker, replay, exact matcher and 3D field surfaces | [Laboratory](https://qntmspark.github.io/morphological-quantum-decoders/#laboratory) |
 
-The toric pilot uses one perfect syndrome round and bit flips. The sampler also supports phase flips, depolarization and custom Pauli fractions. The planar check uses five rounds with a terminal perfect readout and sectorwise MWPM. Local rules currently have periodic spatial boundaries and a single perfect syndrome round.
+The browser lab is a single-sector, perfect-readout educational simulator. It supports toric local rules and a capped exact matcher on toric and planar graphs. The Python experiments evaluate larger lattices and noisy readout. Current data support comparisons under the measured protocols. Thresholds, circuit-level local decoding and asymptotic resource advantages are open.
 
-## Read the benchmark table
+## Contribute or cite
 
-- `syndrome_failures` counts shots with any residual detector after correction. `logical_failures` counts shots with all residual detectors clear and a nontrivial logical class. Their sum is the total failure count. For matching and the hybrids, the sum is the logical failure count.
-- `failure_ci_low` and `failure_ci_high` form a pointwise 95% Wilson interval for that total. `candidate_only_failures` and `mwpm_only_failures` are discordant counts from the identical physical shots. Their difference divided by `shots` is the paired difference in failure probability.
-- `fallback_shots` counts shots where at least one sector used residual matching. `correction_edges` counts output edges across both sectors including temporal edges in a repeated run. `local_stencil_pass_bound` describes the spatial rule only and includes no matching cost.
-- `decode_us_per_shot` is warmed, batched CPU time for both sectors, including any fallback. The timing excludes graph setup, simulation and scoring. It describes this implementation at the recorded batch size.
-
-The included runs are finite-size pilots. They leave circuit-level noise, temporal local processing and threshold fits to subsequent experiments.
+The repository is [MIT licensed](LICENSE). See [Contributing](CONTRIBUTING.md), the [changelog](CHANGELOG.md) and [CITATION.cff](CITATION.cff). Cite the software release and the experiment configuration used in any derived result.

@@ -1,0 +1,40 @@
+"""Assemble the static research laboratory from a repository checkout."""
+
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import copy2, copytree
+
+STUDIES = {
+    "pilot": "toric_pilot",
+    "holdout": "holdout",
+    "morphology": "morphology",
+    "runtime": "runtime",
+    "stim_rotated": "stim_rotated",
+    "online": "online",
+    "clustering": "clustering",
+}
+
+
+def build_site(repo: Path, destination: Path) -> Path:
+    repo, destination = repo.resolve(), destination.resolve()
+    public = repo / "web"
+    if not (public / "index.html").is_file():
+        raise ValueError("building the laboratory requires a repository checkout")
+    if destination.is_relative_to(public):
+        raise ValueError("the output folder must be outside the web source folder")
+    destination.mkdir(parents=True, exist_ok=True)
+    for filename in ("index.html", "style.css", "app.mjs", "lab.mjs", "engine.mjs", "worker.mjs"):
+        copy2(public / filename, destination / filename)
+    for name, directory in STUDIES.items():
+        copytree(repo / "benchmarks" / directory, destination / "data" / name, dirs_exist_ok=True)
+    # Preserve the manifest bytes and their archived CSV hashes.
+    (destination / ".nojekyll").touch()
+    return destination
+
+
+def serve_site(directory: Path, port: int) -> None:
+    handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+        print(f"Laboratory at http://127.0.0.1:{server.server_port}/", flush=True)
+        server.serve_forever()

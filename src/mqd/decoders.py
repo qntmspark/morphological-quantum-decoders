@@ -106,7 +106,7 @@ class LocalToricDecoder:
             occupancy[:, target] ^= active
             corrections[:, edges] ^= active
 
-    def _hop(self, occupancy: Bits, corrections: Bits, rule: DiffusionRule) -> None:
+    def _diffuse(self, occupancy: Bits, rule: DiffusionRule) -> np.ndarray:
         # Solve a fixed number of source-driven, damped diffusion steps.
         source = occupancy.astype(float)
         field = np.zeros_like(source)
@@ -115,6 +115,9 @@ class LocalToricDecoder:
             # Sum opposite pairs before combining axes to reduce directional roundoff.
             average = ((neighbors[0] + neighbors[1]) + (neighbors[2] + neighbors[3])) * 0.25
             field = source + rule.retention * ((1 - rule.diffusion) * field + rule.diffusion * average)
+        return field
+
+    def _follow_field(self, occupancy: Bits, corrections: Bits, field: np.ndarray, margin: float) -> None:
         choices = np.stack([
             np.where(occupancy[:, indices], -np.inf, field[:, indices])
             for indices in self._neighbors
@@ -123,12 +126,15 @@ class LocalToricDecoder:
         best = choices.max(axis=0)
         second = np.partition(choices, -2, axis=0)[-2]
         # Ties stay put. Since field values are nonnegative, an all-blocked site cannot win.
-        preferred = np.where(occupancy & (best > second + rule.margin), winner, -1)
+        preferred = np.where(occupancy & (best > second + margin), winner, -1)
         for direction, (targets, edges) in enumerate(zip(self._neighbors, self._edges, strict=True)):
             move = (preferred == direction) & ~occupancy[:, targets]
             occupancy ^= move
             occupancy[:, targets] ^= move
             corrections[:, edges] ^= move
+
+    def _hop(self, occupancy: Bits, corrections: Bits, rule: DiffusionRule) -> None:
+        self._follow_field(occupancy, corrections, self._diffuse(occupancy, rule), rule.margin)
 
     def decode(self, syndromes: Bits) -> DecodeResult:
         occupancy = syndromes.copy()

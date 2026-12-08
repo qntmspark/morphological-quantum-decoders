@@ -1,0 +1,150 @@
+{
+  "distance": 5,
+  "enumerated": 1225,
+  "adjacent_logical_changes": 20,
+  "diffusion_logical_changes": 20,
+  "error": [
+    1,
+    3
+  ],
+  "syndrome": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "adjacent": [
+    2
+  ],
+  "local": [
+    0,
+    2,
+    4
+  ],
+  "matching": [
+    1,
+    3
+  ],
+  "fallback": false,
+  "hybrid": [
+    0,
+    2,
+    4
+  ],
+  "hybrid_xor_matching": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "winding": [
+    0
+  ],
+  "trace": [
+    {
+      "stage": "input",
+      "syndrome": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "correction": []
+    },
+    {
+      "stage": "adjacent",
+      "syndrome": [
+        1,
+        4
+      ],
+      "correction": [
+        2
+      ]
+    },
+    {
+      "stage": "field",
+      "syndrome": [
+        1,
+        4
+      ],
+      "correction": [
+        2
+      ]
+    },
+    {
+      "stage": "hop",
+      "syndrome": [
+        0,
+        1
+      ],
+      "correction": [
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "adjacent",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "field",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "hop",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "adjacent",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "field",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "hop",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "stage": "adjacent",
+      "syndrome": [],
+      "correction": [
+        0,
+        2,
+        4
+      ]
+    }
+  ]
+}

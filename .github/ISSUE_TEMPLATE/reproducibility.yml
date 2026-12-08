@@ -1,0 +1,17 @@
+name: Reproducibility issue
+description: Report a mismatch between archived and reproduced results
+title: "Reproduction: "
+body:
+  - type: input
+    id: revision
+    attributes:
+      label: Release or commit
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Commands, configuration, and observed result
+      description: Include library versions and the smallest dataset or syndrome that reproduces the issue.
+    validations:
+      required: true

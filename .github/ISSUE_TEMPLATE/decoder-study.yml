@@ -1,0 +1,16 @@
+name: Decoder study
+description: Propose a testable decoder or experiment
+title: "Study: "
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and falsification criterion
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Decoder, noise model, controls, and resource assumptions
+    validations:
+      required: true

@@ -1,0 +1,70 @@
+"""Smoke-test a built or published laboratory with a headless Chromium browser."""
+
+import argparse
+import json
+import re
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check(url, channel):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(channel=channel)
+        page = browser.new_page(viewport={"width": 1440, "height": 920})
+        errors = []
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.goto(url)
+        expect(page.get_by_role("heading", name="Morphological Quantum Decoders")).to_be_visible()
+        page.get_by_role("button", name="Animate fields").click()
+        expect(page.get_by_role("button", name="Pause fields")).to_be_visible()
+        page.get_by_role("button", name="Pause fields").click()
+        page.get_by_role("link", name="Launch laboratory").click()
+        page.get_by_role("button", name="Load two-fault witness").click()
+        expect(page.get_by_role("status")).to_contain_text("Logical failure · Exact matching — Success")
+        page.get_by_role("button", name="Step", exact=True).click()
+        expect(page.get_by_role("slider")).to_have_value("1")
+        page.get_by_role("button", name="Play", exact=True).click()
+        expect(page.get_by_role("button", name="Pause", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Pause", exact=True).click()
+        page.get_by_role("button", name="Reset", exact=True).click()
+        expect(page.get_by_role("slider")).to_have_value("0")
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Export trial JSON").click()
+        payload = json.loads(event.value.path().read_text(encoding="utf-8"))
+        assert "educationalErrorLayer" not in payload and payload["case"] == "witness"
+        page.get_by_role("button", name="Show educational faults").click()
+        with page.expect_download() as event:
+            page.get_by_role("button", name="Export trial JSON").click()
+        payload = json.loads(event.value.path().read_text(encoding="utf-8"))
+        assert sum(payload["educationalErrorLayer"]) == 2
+        page.get_by_label("Geometry").select_option("planar")
+        expect(page.locator("#decoder")).to_have_value("mwpm")
+        page.get_by_label("Data error (%)").fill("0")
+        page.get_by_role("button", name="Generate & decode").click()
+        expect(page.get_by_role("status")).to_contain_text("Exact matching — Success")
+        page.get_by_role("link", name="Atlas", exact=True).click()
+        page.get_by_role("button", name="Feed 0.02, kill 0.056").click()
+        expect(page.get_by_role("heading", name="F 0.020 · k 0.056")).to_be_visible()
+        page.get_by_role("button", name="Logical failure", exact=True).click()
+        expect(page.get_by_role("button", name="Logical failure", exact=True)).to_have_attribute("aria-pressed", "true")
+        page.get_by_role("link", name="Benchmarks", exact=True).click()
+        page.get_by_label("Study").select_option("runtime")
+        expect(page.get_by_text("Paired slowdown", exact=True)).to_be_visible()
+        expect(page.get_by_role("row", name=re.compile(r"Diffusion \+ MWPM.*\d+\.\d+×"))).to_be_visible()
+        for link, title in (("Decoders","Decoder library"),("Research","Research notes"),("Docs","Documentation")):
+            page.get_by_role("link", name=link, exact=True).click()
+            expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
+        page.set_viewport_size({"width":390,"height":844})
+        page.get_by_role("link", name="Laboratory", exact=True).click()
+        expect(page.get_by_role("heading", name="Decoder laboratory")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        assert not errors, errors
+        print("Home, animation, witness playback, exports, planar mode, atlas, benchmarks, docs, mobile and console passed.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url")
+    parser.add_argument("--channel", default=None)
+    args = parser.parse_args()
+    check(args.url,args.channel)
