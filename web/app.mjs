@@ -3,6 +3,7 @@ import {conditionalAtlas,detectorExplorer,exactExplorer} from "./research-v03.mj
 import {confidenceView,pathwayView,streamingView} from "./research-v04.mjs";
 import {ambiguityView} from "./research-v05.mjs";
 import {localityView} from "./research-v06.mjs";
+import {observationView} from "./research-v07.mjs";
 
 const main = document.querySelector("main");
 const repository = "https://github.com/qntmspark/morphological-quantum-decoders";
@@ -43,7 +44,7 @@ function home(root) {
       </div>
     </section>
     <section class="band" aria-label="Research result">
-      <b>v0.6 research</b><p>Compare the guard needed to protect low-weight correction, the leading failure count, and the full matching optimum.</p><a href="#locality">Explore locality bounds <span aria-hidden="true">↗</span></a>
+      <b>v0.7 research</b><p>Find the smallest detector mask that certifies an adjacent pair under a known cost budget.</p><a href="#observations">Explore observation masks <span aria-hidden="true">↗</span></a>
     </section>
     <section class="index-section">
       <div class="section-head"><h2>Explore the research</h2></div>
@@ -267,6 +268,8 @@ const content = {
     <h2>Soft matching</h2><p>Python experiments discount edge costs according to the two endpoint concentrations before solving matching. The correction comes from one global solve. The field scores are heuristic and have no calibrated likelihood interpretation.</p>
     <p><a href="${repository}/blob/main/docs/design.md">Geometry, chain algebra and update schedule ↗</a></p>`],
   notes:["Research notes","Exact counterexamples, reproduced results and open questions.",`
+    <h2>Optimal partial observations</h2><p><a href="#observations">Explore observation masks →</a> ·
+    <a href="${repository}/tree/main/research/v07">v0.7 manuscript and verification ↗</a></p>
     <h2>Sharp locality bounds</h2><p><a href="#locality">Explore locality bounds →</a> ·
     <a href="${repository}/blob/main/research/v06/manuscript.md">v0.6 working manuscript ↗</a></p>
     <h2>Logical ambiguity and certified recovery</h2><p><a href="#ambiguity">Explore logical ambiguity →</a> ·
@@ -311,7 +314,8 @@ function route() {
       failures:[exactExplorer,"Failure explorer"],conditioned:[conditionalAtlas,"Syndrome-conditioned atlas"],
       detectors:[detectorExplorer,"Detector spacetime"],confidence:[confidenceView,"Recovery confidence"],
       pathways:[pathwayView,"Competing pathways"],streaming:[streamingView,"Causal spacetime"],
-      ambiguity:[ambiguityView,"Logical ambiguity"],locality:[localityView,"Locality bounds"]};
+      ambiguity:[ambiguityView,"Logical ambiguity"],locality:[localityView,"Locality bounds"],
+      observations:[observationView,"Partial observations"]};
     const [view,name]=views[path]||views.home;
     title=name;cleanup=view(main)||(()=>{});
   }

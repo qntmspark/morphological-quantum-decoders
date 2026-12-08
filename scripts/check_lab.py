@@ -166,7 +166,26 @@ def check(url, channel):
             page.get_by_role("link",name="Download the exhaustive census").click()
         assert event.value.path().read_text(encoding="utf-8").startswith("distance,weight,radius,faults,")
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-        print("Home, witnesses, atlases, causal trace, locality schedules, MathML, downloads, mobile, and console passed.")
+        page.get_by_role("link",name="Research",exact=True).click()
+        page.get_by_role("link",name=re.compile("Explore observation masks")).click()
+        expect(page.get_by_role("heading",name="Partial observations",exact=True)).to_be_visible()
+        status = page.locator("#obs-status")
+        expect(status).to_contain_text("Certificate verified")
+        expect(status).to_contain_text("Symmetric 32 · One ball 25 · Optimized 25")
+        page.get_by_role("button",name="Remove one observation").click()
+        expect(status).to_contain_text("Certificate fails")
+        page.get_by_role("button",name="Restore observation").click()
+        page.get_by_label("Pair direction",exact=True).select_option("vertical")
+        page.get_by_label("Pair row",exact=True).select_option("12")
+        expect(status).to_contain_text("(0, 12) → (0, 0)")
+        page.get_by_label("Cost budget",exact=True).select_option("13")
+        expect(status).to_contain_text("Optimized 97")
+        expect(status).to_contain_text("Certificate verified")
+        page.get_by_text("What the mask certifies",exact=True).click()
+        expect(page.locator("main math")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        assert not errors, errors
+        print("Home, witnesses, atlases, causal trace, locality schedules, observation masks, MathML, downloads, mobile, and console passed.")
 
 
 if __name__ == "__main__":

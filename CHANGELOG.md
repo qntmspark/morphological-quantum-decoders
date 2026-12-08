@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 2026-12-08
+
+- Proved the exact minimum static observation count for the outgoing-cost certificate on an odd square torus and implemented a quadratic optimizer for weighted and reusable-boundary variants.
+- Independently verified the mask counts through distance 33 with direct conflict checks, integer programming, and brute-force relative-boundary cases.
+- Reproduced the baseline results and added exact structured coefficients at distance eleven, capped witnesses, and sampled legal schedules.
+- Added the partial-observation explorer and a REVTeX research manuscript with a proof supplement, six vector figures, and separate review and reproduction documents.
+
 ## 0.6.0 — 2026-12-08
 
 - Proved distinct sharp radii for preserving low-weight correction, the leading logical failure coefficient, and the full matching optimum on the odd square torus.

@@ -204,6 +204,14 @@ td.num {font-family:var(--mono); text-align:right}
 .v05-risk tbody th { text-align: left; }
 .v06-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 .8rem; }
 .v06-presets button { font-size:.83rem; }
+.v07-scene canvas { display:block; width:min(100%, 430px); height:auto; margin:0 auto; border-radius:.65rem; }
+.v07-scene .v05-side { align-self:start; }
+.v07-scene [aria-pressed=true] { border-color:#ae95df; background:#36264b; }
+.v07-verdict { color:#8de1cf; font-weight:650; }
+.v07-verdict.uncovered { color:#ffa08c; }
+.v07-metrics { margin:.65rem 0; }
+.v07-metrics div { display:flex; justify-content:space-between; gap:.55rem; padding:.44rem 0; border-bottom:1px solid #3b3047; }
+.v07-metrics dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
 @media (max-width: 850px) {
   .v05-scene, .v05-risk { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }

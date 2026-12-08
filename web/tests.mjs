@@ -1,6 +1,19 @@
 import {deepEqual,equal,notEqual} from "node:assert/strict";
 import {test} from "node:test";
 import {boundary,decode,lattice,noise,score} from "./engine.mjs";
+import {observationCheck} from "./research-v07.mjs";
+
+test("detector conflicts require distinct destinations and respect periodic translation",()=>{
+  const complete=observationCheck(5,2,[0,1,2,6,21],4,4,true);
+  equal(complete.u,24);
+  equal(complete.v,4);
+  equal(complete.uncovered,0);
+  const missing=observationCheck(5,2,[0,1,6,21],4,4,true);
+  equal(missing.conflicts,complete.conflicts);
+  equal(missing.uncovered>0,true);
+  equal(missing.example.cost,2);
+  notEqual(missing.example.a,missing.example.b);
+});
 
 const opts={steps:4,cycles:3,diffusion:.8,retention:.85,feed:.035,kill:.06};
 

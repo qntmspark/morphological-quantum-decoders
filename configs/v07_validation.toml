@@ -1,0 +1,13 @@
+[observation]
+max_distance = 33
+vertex_cover_distances = [3, 5, 7]
+weighted_cases = 256
+
+[schedules]
+seed = 7303
+distances = [5, 7, 9, 11, 13, 17, 25, 33]
+faults_per_distance = 120
+orders_per_fault = 5
+
+[leading]
+distance = 11

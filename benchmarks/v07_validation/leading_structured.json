@@ -1,0 +1,176 @@
+{
+  "distance": 11,
+  "radius": 2,
+  "structured_faults": 746,
+  "baseline_coefficient": 10164,
+  "guarded_coefficient": 13552,
+  "baseline_with_a_split_at_this_mark": [
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10
+      ],
+      "winding": 1
+    }
+  ],
+  "extra_faults_at_this_mark": [
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        130
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        240
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        10,
+        20,
+        131
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        10,
+        119,
+        241
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        20,
+        21,
+        121
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        3,
+        119,
+        120,
+        231
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        124
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        234
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        8,
+        9,
+        10,
+        13,
+        123
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        1,
+        8,
+        9,
+        10,
+        112,
+        233
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        8,
+        9,
+        10,
+        12,
+        13,
+        122
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        8,
+        9,
+        10,
+        111,
+        112,
+        232
+      ],
+      "winding": 1
+    },
+    {
+      "physical": [
+        121,
+        132,
+        143,
+        210,
+        221,
+        232
+      ],
+      "winding": 2
+    },
+    {
+      "physical": [
+        122,
+        133,
+        144,
+        209,
+        220,
+        231
+      ],
+      "winding": 2
+    }
+  ]
+}

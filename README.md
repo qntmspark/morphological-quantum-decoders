@@ -1,6 +1,6 @@
 # Morphological Quantum Decoders
 
-[Launch the locality explorer](https://qntmspark.github.io/morphological-quantum-decoders/#locality) · [v0.6 working manuscript](research/v06/manuscript.md) · [Experiment ledger](research/v06/ledger.md) · [Prior-work audit](research/v06/novelty.md)
+[Explore observation masks](https://qntmspark.github.io/morphological-quantum-decoders/#observations) · [Manuscript package](https://github.com/qntmspark/morphological-quantum-decoders/releases/tag/v0.7.0) · [Reproduction](research/v07/reproduction.md) · [Prior-work audit](research/v07/novelty.md)
 
 ![Numerical Gray–Scott concentrations and a curling FitzHugh–Nagumo front on periodic grids](benchmarks/morphology/banner.png)
 
@@ -31,9 +31,11 @@ python scripts/run_online.py runs/online/results.csv
 python scripts/run_stim.py runs/stim/results.csv
 ```
 
-Each command that writes an experiment requires a fresh destination. The [v0.6 ledger](research/v06/ledger.md) gives the locality scripts and archived outputs. Earlier experiments are documented in the [v0.5 ledger](research/v05/ledger.md), [v0.4 ledger](docs/v04-ledger.md), and [v0.3 ledger](docs/v03-ledger.md). Commands for loading syndromes, replaying corrections and evaluating logical risk are in the [Python API guide](docs/api.md).
+Use a fresh output directory when replaying an experiment. The [v0.7 reproduction guide](research/v07/reproduction.md) and [v0.6 ledger](research/v06/ledger.md) give the locality scripts and outputs. Earlier experiments are documented in the [v0.5 ledger](research/v05/ledger.md), [v0.4 ledger](docs/v04-ledger.md), and [v0.3 ledger](docs/v03-ledger.md). Commands for loading syndromes, replaying corrections and evaluating logical risk are in the [Python API guide](docs/api.md).
 
 ## What the experiments found
+
+- **Optimal observation masks.** For a budget $1\le B<d$, a static toric mask for the outgoing-cost certificate needs exactly $\lceil (B+1)^2/2\rceil$ observed sites, including endpoints. At distance 13 and budget six, the balanced mask uses 25 sites and the symmetric mask uses 32. [Manuscript](research/v07/manuscript.tex) · [Proof supplement](research/v07/supplement.tex) · [Validation table](benchmarks/v07_validation/observation.csv)
 
 - **Three distinct guard guarantees.** On an odd torus of distance $d=2m+1$, adjacent-pair predecoding needs radius $\lfloor m/2\rfloor$ to correct all faults through weight $m$, $\lceil m/2\rceil$ to preserve the leading MWPM coefficient, and $m$ to preserve optimum cost on every syndrome. The complete distance-seven census gives 1,470 weight-four failures at radius one and 490 at radius two. [Theorem and proofs](research/v06/theory.md) · [Verification ledger](research/v06/ledger.md)
 

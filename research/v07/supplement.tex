@@ -1,0 +1,62 @@
+\documentclass[aps,pra,reprint,onecolumn,amsmath,amssymb]{revtex4-2}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\begin{document}
+\title{Supplemental Material for Sharp Locality Bounds and Logical Failure Multiplicities in Toric-Code Predecoding}
+\author{Author details pending confirmation}
+\noaffiliation
+\maketitle
+
+\section{Exact observation masks and periodic effects}
+Fix measured defect endpoints \(u,v\) and require every observed nonendpoint to be empty. Label all other possible destinations by \(j\), with outgoing distances \((x_j,y_j)\). For an unobserved set \(U\) the test is \(x_i+y_j>B\) for every distinct ordered pair \(i,j\in U\). Thus \(U\) is independent in the specified conflict graph and the inspected sites other than \(u,v\) form its complement, a vertex cover.
+
+For nonempty \(U\), put \(\alpha=\min_{i\in U}x_i\) and \(\beta=\min_{i\in U}y_i\). If \(\alpha+\beta>B\), the admissible set \(\{j:x_j\ge\alpha,\;\alpha+y_j>B\}\) contains \(U\). Otherwise every left minimizer conflicts with every distinct right minimizer, so both sets of minima must equal one site \(z\). Now the largest admissible set containing this shared minimizer is
+\[
+ \{z\}\cup\{j:x_j+y_z>B,\; x_z+y_j>B\}.
+\]
+All its other sites have strictly larger distances than \(z\) to both endpoints, so constraints with \(z\) imply constraints among all other pairs. Trying all attained left thresholds and all shared-minimum sites solves the problem in quadratic time. The empty unobserved set is always an option when there is no boundary conflict.
+
+If exit costs \(\lambda_u,\lambda_v\) can occur simultaneously under reusable terminal boundaries, their sum at most \(B\) rules out all masks in this family. Otherwise a measured site \(j\) must be included if \(x_j+\lambda_v\le B\) or \(y_j+\lambda_u\le B\), and the same search applies to the remaining sites. Unavailable exits have infinite cost. Weighted shortest paths exclude unmeasured nodes except as terminals. The committed edge must realize the shortest measured distance.
+
+\paragraph{Ordinary thresholds.}
+Let \(u=(0,0)\), \(v=(1,0)\). The observed set consists of the two endpoints and balls of radii \(\alpha-1\) about \(u\) and \(B-\alpha\) about \(v\). Negative radius means empty. Thresholds greater than \(B+1\) can be reduced to \(B+1\) while retaining admissibility. Thus the ordinary radii sum to \(B-1\). By triangle inequality a larger ball contains a smaller ball when radii differ. Write \(D_s=1+2s(s+1)\) for the size of a radius-\(s\) ball for \(0\le s\le m\). The minimal-coordinate lifts in this ball are distinct. For \(s<m\) the union of two radius-\(s\) balls about adjacent sites has \(D_s+2s+1=2(s+1)^2\) sites, since each of its \(2s+1\) rows is a proper interval gaining one site when shifted. For \(s=m\), the row through the endpoints is full, so the union instead has \(D_m+2m=2(m+1)^2-1\).
+
+For even \(B=2s\ge2\) with \(B\le 2m\), one radius is at least \(s\). The balanced choice \((s-1,s)\) has exactly \(D_s\) sites. For odd \(B=2s+1\le 2m\) equality of radii gives \(2(s+1)^2\); unequal radii contain a ball of radius at least \(s+1\le m\), which is larger. These counts include the endpoints, including at \(B=1\).
+
+\paragraph{Exceptional shared site.}
+For a shared \(z\), the balls have radii \(B-y_z\), \(B-x_z\), and \(z\) is omitted. Their radii sum to at least \(B\). For even \(B=2s\) one radius is at least \(s+1\), or both are \(s\). In the former case the larger ball minus one exceeds \(D_s\). In the latter the equal-ball union minus one has \(2(s+1)^2-1>D_s\) for \(1\le s<m\). At \(s=m\) the equal-ball union minus one has \(D_m+2m-1>D_m\), while the radius-\((m+1)\) ball minus one has \(D_m+4m-1\). The latter size follows because the radius-\((m+1)\) shell uses four sign choices for each of \(m\) positive coordinate pairs. This also treats \(d=3,B=2\). For odd \(B=2s+1\), one exceptional radius is at least \(s+1\) and \(D_{s+1}-1=2(s+1)(s+2)>2(s+1)^2\). This proves the optimum \(\lceil(B+1)^2/2\rceil\). At \(B=0\) the two fixed endpoint observations set the floor. Two occupied endpoints would in fact contradict a true zero budget in the positive-cost model.
+
+\paragraph{Exchange threshold.}
+For arbitrary syndromes the cost of exchanging a split pair is bounded by \(1+2m=d\) rather than a bound on the complete matching. Apply the same conflict graph with \(B=d\). The balanced ordinary radii are \((m,m)\) and require \(2(m+1)^2-1\) sites. All unequal ordinary radii and all exceptional radii contain a ball of radius at least \(m+1\), with at most one site omitted. The shell at radius \(m+1\) contains \(4m\) sites, so \(D_m+4m-1>D_m+2m\). This establishes optimality within the diameter-based exchange test.
+
+\paragraph{Multiple commitments.}
+Every passed outgoing-cost test puts the corresponding pair in every optimum. Therefore a simultaneous collection of disjoint certified pairs belongs to the same optimum. In a sequential process, update the budget by subtracting the candidate path cost and observe the current syndrome. Neither use requires that changing or asymmetric masks preserve the eligibility invariance of common symmetric guards.
+
+\section{Alternate paths and exact leading counts}
+\paragraph{Metric and physical costs.}
+Pairing cost equals minimum physical weight by the two constructions in the Mathematical Model. When the chosen pair lies in an optimum, an optimal reconstruction using it cannot have an edge cancellation, which would produce a cheaper physical chain. In the capped argument cancellation can happen and the proof only upper-bounds the physical weight. A repeated link between matching and commitment is an alternating cycle with one edge of each type. Its matching cost pays for the commitment and it leaves no residual endpoint.
+
+\paragraph{All-syndrome witness.}
+Set \(u=(0,0),v=(1,0),z=(0,m),w=(m+1,0)\). Each exterior defect is exactly \(m\) from the nearer endpoint and hence invisible at \(r=m-1\). The three pairing costs are \(2m\), \(2m+1\), and \(2m+1\), including at \(d=3\). The optimum pairs \(u,z\) and \(v,w\). After committing \(uv\), the only remaining endpoints are \(z,w\), whose distance is \(2m\). A residual optimum cannot include \(uv\), because a route between \(z,w\) through that edge is strictly longer. The unrestricted continuation therefore gives physical weight \(2m+1\).
+
+\paragraph{Uniform leading counts.}
+Projection onto a coordinate cycle retains the corresponding winding. At odd distance an odd closed component of length \(d\) has no transverse edges and is precisely one row or column. At total weight at most \(d+1\) a closed chain with nonzero winding must be such a cycle, since two coordinate windings cost \(2d\) and a one-coordinate residual has odd weight. At the direct first failing order any physical fault producing it lies on that straight line. Mod-two projection gives two feasible solutions on a cycle, the majority and its shorter complement; the latter must be the projection of every physical optimum. Shortest geodesics between a fixed pair have the same cut parities, even when their step orders differ.
+
+For an extra weight-\(2a\) failure with one commitment, any optimal pairing compatible with the mark would give an optimum recovery and could not fail on a nonstraight support. In a physical path decomposition, the two paths out of the marked endpoints must therefore go to the two exterior partners, and their lengths are at least \(a\). Otherwise the decomposition either exhibits a compatible optimum or exceeds the physical budget \(2a\). The outgoing paths exhaust that budget, leaving no cycle or additional matched defect. In the multi-commit case the only vulnerable syndromes likewise have four defects. With two accepted pairs, the two-edge prefix is the entire recovery and \(2a+2<4a-1\) for \(a\ge2\). This rules out extra failures in that case. The bent and opposed transverse supports counted in the manuscript have distances to either marked endpoint at least \(a\), and the exterior pair has periodic separation \(2a-1\) in the wrapping coordinate. Thus their only eligible adjacent mark is the one counted. The \(d=3\) case instead uses the bent single-action witness and the finite census.
+
+\paragraph{One-commit arbitration below the correction radius.}
+For a cyclic pattern \(f_j\) of \(m\) physical flips let \(J_j\) mean the \(a=r+1\) neighbors on both sides have bit \(1-f_j\). This is exactly eligibility on the line. For the mandatory one-commit rule with edge order \(\prec\), the coefficient is
+\[
+ \sum_{\text{lines}}\sum_{\card f=m}\sum_j
+   (1-f_j)J_j(f)\prod_{i\prec j}(1-J_i(f)).
+\]
+To count unique supports with at least one bad action, use \(\mathbf 1\{\sum_j(1-f_j)J_j(f)>0\}\). Summing marked occurrences instead fixes \(2a\) ones and one zero, leaving \(\binom{d-2a-1}{m-2a}\) choices per mark. Equivalently, use positive cyclic run lengths summing to \(m\) and \(m+1\), multiplying the ordered composition count by the cycle length divided by the number of one-runs. This counts each choice of distinguished run even on a periodic support and then removes that multiplicity.
+
+\paragraph{Nonstraight exact capped witness.}
+At \(d=13,r=1,K=2\), use three two-edge runs separated by two single-edge gaps. Turn the outermost step of the first run by a right angle. The gaps still pass, and the fused path spans seven horizontal steps and one vertical step. Its shortest closure uses six steps in the other horizontal direction and one vertical step. The weight-six support attains the cap lower bound and turns off the row. The archived atlas includes the full syndrome trajectory and winding.
+
+\section{Reproduction}
+The v0.6 weight-four census covers all physical supports by free translation orbits. The recursive matcher independently checks optimal cost and all seam signatures. At distance eleven the structured check enumerates all pairs of shortest arms at a fixed mark; multiplication by \(2d^2\) uses the uniqueness theorem for added failures. This differs from exhaustively enumerating every weight-six support at that distance. Randomized schedules are sampled checks. The independent cover integer program uses binary site variables and one inequality per conflict, and the brute-force solver covers weighted and boundary fixtures.
+
+The \href{https://github.com/qntmspark/morphological-quantum-decoders/tree/v0.7.0}{versioned repository} contains the pinned environment, exact experiment configuration, raw data, scripts, and figure sources. See the v0.7 reproduction instructions and the v0.6 ledger for complete run commands.
+\end{document}
