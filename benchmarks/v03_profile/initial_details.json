@@ -1,0 +1,320 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "profiles": [
+    {
+      "distance": 9,
+      "data_p": 0.04,
+      "peak_tags_at_one_site": 9,
+      "state_arrivals_128_shots": 18772,
+      "cache_entries": 1053,
+      "v02_cprofile": [
+        {
+          "function": "decode",
+          "file": "decoders.py",
+          "line": 45,
+          "calls": 1,
+          "self_seconds": 4.08e-05,
+          "cumulative_seconds": 0.0385816
+        },
+        {
+          "function": "decode",
+          "file": "decoders.py",
+          "line": 139,
+          "calls": 1,
+          "self_seconds": 3.99e-05,
+          "cumulative_seconds": 0.0359326
+        },
+        {
+          "function": "_hop",
+          "file": "decoders.py",
+          "line": 136,
+          "calls": 3,
+          "self_seconds": 0.0018039000000000002,
+          "cumulative_seconds": 0.0339411
+        },
+        {
+          "function": "_follow_field",
+          "file": "decoders.py",
+          "line": 120,
+          "calls": 3,
+          "self_seconds": 0.007514900000000001,
+          "cumulative_seconds": 0.023576
+        },
+        {
+          "function": "partition",
+          "file": "fromnumeric.py",
+          "line": 732,
+          "calls": 3,
+          "self_seconds": 1.95e-05,
+          "cumulative_seconds": 0.0093097
+        },
+        {
+          "function": "_diffuse",
+          "file": "decoders.py",
+          "line": 109,
+          "calls": 3,
+          "self_seconds": 0.008086000000000001,
+          "cumulative_seconds": 0.0085612
+        },
+        {
+          "function": "<method 'partition' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 3,
+          "self_seconds": 0.007815500000000001,
+          "cumulative_seconds": 0.007815500000000001
+        },
+        {
+          "function": "<method 'argmax' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 3,
+          "self_seconds": 0.0042524,
+          "cumulative_seconds": 0.0042524
+        },
+        {
+          "function": "syndrome",
+          "file": "codes.py",
+          "line": 28,
+          "calls": 1,
+          "self_seconds": 0.00011740000000000001,
+          "cumulative_seconds": 0.0020201
+        },
+        {
+          "function": "_annihilate",
+          "file": "decoders.py",
+          "line": 102,
+          "calls": 4,
+          "self_seconds": 0.0019086,
+          "cumulative_seconds": 0.0019086
+        },
+        {
+          "function": "<method 'at' of 'numpy.ufunc' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 2,
+          "self_seconds": 0.0018977000000000002,
+          "cumulative_seconds": 0.0018977000000000002
+        },
+        {
+          "function": "<method 'copy' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 4,
+          "self_seconds": 0.0014956000000000001,
+          "cumulative_seconds": 0.0014956000000000001
+        }
+      ]
+    },
+    {
+      "distance": 13,
+      "data_p": 0.04,
+      "peak_tags_at_one_site": 10,
+      "state_arrivals_128_shots": 39026,
+      "cache_entries": 2197,
+      "v02_cprofile": [
+        {
+          "function": "decode",
+          "file": "decoders.py",
+          "line": 45,
+          "calls": 1,
+          "self_seconds": 0.0001139,
+          "cumulative_seconds": 0.18856340000000002
+        },
+        {
+          "function": "decode",
+          "file": "decoders.py",
+          "line": 139,
+          "calls": 1,
+          "self_seconds": 5.7700000000000007e-05,
+          "cumulative_seconds": 0.17976650000000002
+        },
+        {
+          "function": "_hop",
+          "file": "decoders.py",
+          "line": 136,
+          "calls": 3,
+          "self_seconds": 0.0043501,
+          "cumulative_seconds": 0.17501060000000002
+        },
+        {
+          "function": "_follow_field",
+          "file": "decoders.py",
+          "line": 120,
+          "calls": 3,
+          "self_seconds": 0.034233200000000005,
+          "cumulative_seconds": 0.09755190000000001
+        },
+        {
+          "function": "_diffuse",
+          "file": "decoders.py",
+          "line": 109,
+          "calls": 3,
+          "self_seconds": 0.07156430000000001,
+          "cumulative_seconds": 0.07310860000000001
+        },
+        {
+          "function": "partition",
+          "file": "fromnumeric.py",
+          "line": 732,
+          "calls": 3,
+          "self_seconds": 4.74e-05,
+          "cumulative_seconds": 0.0400659
+        },
+        {
+          "function": "<method 'partition' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 3,
+          "self_seconds": 0.037658300000000006,
+          "cumulative_seconds": 0.037658300000000006
+        },
+        {
+          "function": "<method 'argmax' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 3,
+          "self_seconds": 0.018189200000000003,
+          "cumulative_seconds": 0.018189200000000003
+        },
+        {
+          "function": "syndrome",
+          "file": "codes.py",
+          "line": 28,
+          "calls": 1,
+          "self_seconds": 0.00046100000000000004,
+          "cumulative_seconds": 0.006679200000000001
+        },
+        {
+          "function": "<method 'at' of 'numpy.ufunc' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 2,
+          "self_seconds": 0.006184,
+          "cumulative_seconds": 0.006184
+        },
+        {
+          "function": "_annihilate",
+          "file": "decoders.py",
+          "line": 102,
+          "calls": 4,
+          "self_seconds": 0.0046503000000000004,
+          "cumulative_seconds": 0.0046503000000000004
+        },
+        {
+          "function": "stack",
+          "file": "shape_base.py",
+          "line": 378,
+          "calls": 3,
+          "self_seconds": 0.0035745000000000004,
+          "cumulative_seconds": 0.0035916000000000003
+        }
+      ]
+    },
+    {
+      "distance": 13,
+      "data_p": 0.07,
+      "peak_tags_at_one_site": 10,
+      "state_arrivals_128_shots": 64428,
+      "cache_entries": 2197,
+      "v02_cprofile": [
+        {
+          "function": "decode",
+          "file": "decoders.py",
+          "line": 45,
+          "calls": 1,
+          "self_seconds": 0.0001867,
+          "cumulative_seconds": 0.1413431
+        },
+        {
+          "function": "decode",
+          "file": "decoders.py",
+          "line": 139,
+          "calls": 1,
+          "self_seconds": 8.340000000000001e-05,
+          "cumulative_seconds": 0.1296089
+        },
+        {
+          "function": "_hop",
+          "file": "decoders.py",
+          "line": 136,
+          "calls": 3,
+          "self_seconds": 0.0061266,
+          "cumulative_seconds": 0.12186380000000001
+        },
+        {
+          "function": "_follow_field",
+          "file": "decoders.py",
+          "line": 120,
+          "calls": 3,
+          "self_seconds": 0.0245048,
+          "cumulative_seconds": 0.0806432
+        },
+        {
+          "function": "_diffuse",
+          "file": "decoders.py",
+          "line": 109,
+          "calls": 3,
+          "self_seconds": 0.0332678,
+          "cumulative_seconds": 0.035094
+        },
+        {
+          "function": "partition",
+          "file": "fromnumeric.py",
+          "line": 732,
+          "calls": 3,
+          "self_seconds": 2.8000000000000003e-05,
+          "cumulative_seconds": 0.034970400000000006
+        },
+        {
+          "function": "<method 'partition' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 3,
+          "self_seconds": 0.032183300000000005,
+          "cumulative_seconds": 0.032183300000000005
+        },
+        {
+          "function": "<method 'argmax' of 'numpy.ndarray' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 3,
+          "self_seconds": 0.015693500000000003,
+          "cumulative_seconds": 0.015693500000000003
+        },
+        {
+          "function": "_annihilate",
+          "file": "decoders.py",
+          "line": 102,
+          "calls": 4,
+          "self_seconds": 0.0075307,
+          "cumulative_seconds": 0.0075307
+        },
+        {
+          "function": "syndrome",
+          "file": "codes.py",
+          "line": 28,
+          "calls": 1,
+          "self_seconds": 0.0006007,
+          "cumulative_seconds": 0.0069546
+        },
+        {
+          "function": "<method 'at' of 'numpy.ufunc' objects>",
+          "file": "~",
+          "line": 0,
+          "calls": 2,
+          "self_seconds": 0.0063452000000000005,
+          "cumulative_seconds": 0.0063452000000000005
+        },
+        {
+          "function": "decode_batch",
+          "file": "matching.py",
+          "line": 348,
+          "calls": 1,
+          "self_seconds": 0.0043578,
+          "cumulative_seconds": 0.004417900000000001
+        }
+      ]
+    }
+  ]
+}

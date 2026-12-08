@@ -52,3 +52,18 @@ A `SyndromeField` receives binary-valued sources in a floating-point array endin
 `mqd run` accepts the TOML grid described in the [v0.1 design](design.md). `mqd atlas` uses [the atlas configuration](../configs/atlas.toml). `mqd lab` copies the static browser source and archived data into a self-contained folder. The lab command runs from a checkout with those assets available.
 
 The [report](research-report.md) identifies each archived result and distinguishes statistical rates, local resource bounds and observed time.
+
+## Tagged recovery and decision traces
+
+```python
+from mqd.wave import TaggedDecoder
+from mqd.fast_wave import FastToricTagged
+
+tagged = TaggedDecoder(graph, radius=2)
+decisions, arrivals = tagged.decisions(syndrome[0])
+guarded = tagged.decode(syndrome).corrections
+same_policy = FastToricTagged(code).decode(syndrome).corrections
+np.testing.assert_array_equal(guarded, same_policy)
+```
+
+The first-arrival predecessor DAG is recorded per origin. `Decision` reports the proposed alternatives, selected edges, and reason for rejection. `mqd.excitation.ExcitableTaggedDecoder` couples the same recovery policy to an experimental matched field treatment. `mqd.detectors.DetectorWavePredecoder` accepts a PyMatching DEM graph and runs an offline comparison with a direct-boundary guard. The [certificate proof](v03-topology.md) states what these checks establish.

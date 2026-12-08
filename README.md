@@ -1,6 +1,6 @@
 # Morphological Quantum Decoders
 
-[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [Research report](docs/research-report.md) · [Literature review](docs/literature.md) · [Design](docs/design.md)
+[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [v0.3 research report](docs/v03-report.md) · [Experiment ledger](docs/v03-ledger.md) · [Literature review](docs/literature.md)
 
 ![Numerical Gray–Scott concentrations and a curling FitzHugh–Nagumo front on periodic grids](benchmarks/morphology/banner.png)
 
@@ -31,15 +31,21 @@ python scripts/run_online.py runs/online/results.csv
 python scripts/run_stim.py runs/stim/results.csv
 ```
 
-Each command that writes an experiment requires a fresh destination. Commands for loading a syndrome, replaying a correction, and scoring the logical residual are in the [Python API guide](docs/api.md).
+Each command that writes an experiment requires a fresh destination. The [v0.3 ledger](docs/v03-ledger.md) gives the new scripts and archived outputs. Commands for loading a syndrome, replaying a correction, and scoring the logical residual are in the [Python API guide](docs/api.md).
 
 ## What the experiments found
+
+- **v0.3 certified tagged recovery fixes the exact weight-two failure.** It clears the syndrome and returns the correct logical class on every distance-five fault through weight two, with no matching fallback. At weight three, its hybrid has 100 logical failures across 19,600 cases, versus 1,440 for the original diffusion hybrid. [Exact results](benchmarks/v03_exact/results.csv)
+- **The holdout did not establish a matching advantage.** In the primary comparison, the certified hybrid recorded 11 failures versus 7 for MWPM in 1,536 paired trials. The paired difference interval includes zero. [Frozen protocol](docs/v03-protocol.md) · [Primary result](benchmarks/v03_holdout/primary.json)
+- **Syndrome-conditioned dynamics can change routes and abstentions.** The exploratory atlas found no paired logical disagreement between its matched linear and nonlinear controls. [Atlas comparison](benchmarks/v03_atlas/results.csv)
+
+### Preserved v0.2 findings
 
 - **Clearing the syndrome can change the logical class.** Of all 1,225 two-edge faults on the distance-five torus, 20 produced a logical error after either original hybrid while ordinary minimum-weight matching (MWPM) corrected every pair.
 - **Fewer fallback calls can cost more.** In the reproduced pilot at distance 13 and 6% data noise, diffusion reduced calls to fallback matching from 98.75% to 79.58% relative to the adjacent control. Its hybrid had a 9.98% logical failure rate versus 0.78% for plain MWPM. A separate warmed test measured a paired slowdown of 7.28× versus MWPM.
 - **The direct field rules did not improve the held-out comparison.** The soft Gray–Scott cost experiment produced small differences in both directions. The morphology atlas produced different autonomous patterns with the same observed failure count across its decoder trials.
 
-The [v0.1.0 baseline](https://github.com/qntmspark/morphological-quantum-decoders/tree/v0.1.0) contains the original [pilot](docs/pilot-report.md), [ablation](benchmarks/toric_no_diffusion/results.csv) and [planar results](benchmarks/planar_smoke/results.csv). The current [research report](docs/research-report.md) includes the new protocol, archived experiments and limitations.
+The [v0.1.0 baseline](https://github.com/qntmspark/morphological-quantum-decoders/tree/v0.1.0) contains the original [pilot](docs/pilot-report.md), [ablation](benchmarks/toric_no_diffusion/results.csv) and [planar results](benchmarks/planar_smoke/results.csv). The [v0.2.0 release](https://github.com/qntmspark/morphological-quantum-decoders/releases/tag/v0.2.0) and its [report](docs/research-report.md) remain available.
 
 ## Platform
 

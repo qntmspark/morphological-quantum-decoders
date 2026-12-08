@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-07
+
+- Characterized and archived the v0.2 winding failures and the low-noise expansion.
+- Added certified tagged wavefront recovery, a greedy control, buffered and excitation-gated variants, and a verified vectorized toric path.
+- Added exact tests, a frozen two-seed holdout, detector-graph prototypes, a syndrome-conditioned atlas, and CPU profiles.
+- Extended the laboratory with live tag playback, parity inspection, the exact case explorer, and rotatable detector spacetime.
+
 ## 0.2.0 — 2026-12-07
 
 - Reproduced and tagged the original toric and planar pilots, preserving archived CSVs and hashes.

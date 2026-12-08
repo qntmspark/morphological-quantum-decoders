@@ -24,3 +24,15 @@ test("planar boundary edges, exact matching cap, deterministic seed",()=>{
   equal(decode(graph,Array(graph.n).fill(1),{...opts,method:"mwpm"}).status,"Matching budget exceeded");
   deepEqual(noise(graph,.1,42),noise(graph,.1,42));
 });
+
+test("tagged witness waits for full component pairing and reports source arrivals",()=>{
+  const graph=lattice("toric",5);
+  const error=graph.edges.map((_,i)=>Number(i===1 || i===3));
+  const syndrome=boundary(graph,error);
+  const trial=decode(graph,syndrome,{...opts,method:"tagged"});
+  deepEqual(trial.correction,error);
+  const tick=trial.frames.find(frame=>frame.wave?.tick===1);
+  equal(tick.wave.tags[2].some(arrival=>arrival.origin===1 && arrival.tick===1),true);
+  const pairing=trial.frames.at(-1);
+  deepEqual(pairing.wave.decisions[0].selected,[1,3]);
+});

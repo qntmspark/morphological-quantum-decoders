@@ -1,4 +1,5 @@
 import {mountLab,methodNames} from "./lab.mjs";
+import {conditionalAtlas,detectorExplorer,exactExplorer} from "./research-v03.mjs";
 
 const main = document.querySelector("main");
 const repository = "https://github.com/qntmspark/morphological-quantum-decoders";
@@ -39,7 +40,7 @@ function home(root) {
       </div>
     </section>
     <section class="band" aria-label="Research result">
-      <b>Pilot result</b><p>Diffusion reduced fallback calls, while logical failure increased. In a separate warmed CPU test, the hybrid also ran slower than matching.</p><a href="#notes">Read the failure analysis <span aria-hidden="true">↗</span></a>
+      <b>v0.3 result</b><p>Tagged recovery corrects every distance-five trial through two faults. Explore the twenty winding failures that motivated the new certificate.</p><a href="#failures">Open the failure explorer <span aria-hidden="true">↗</span></a>
     </section>
     <section class="index-section">
       <div class="section-head"><h2>Explore the research</h2></div>
@@ -112,7 +113,7 @@ function drawSurface(canvas, values, side, angle) {
 function atlas(root) {
   root.innerHTML=page("Morphology atlas","Explore the same Gray–Scott parameter grid under autonomous evolution and paired toric decoding.")+`
     <div class="section-actions"><button id="patterns" aria-pressed="true">Concentration fields</button>
-      <button id="rates" aria-pressed="false">Logical failure</button><a class="button" href="./data/morphology/atlas.csv" download>Download CSV</a></div>
+      <button id="rates" aria-pressed="false">Logical failure</button><a class="button" href="./data/morphology/atlas.csv" download>Download CSV</a><a class="button" href="#conditioned">Syndrome-conditioned comparison <span aria-hidden="true">↗</span></a></div>
     <div class="atlas-layout"><section class="panel" aria-labelledby="atlas-grid-head"><h2 id="atlas-grid-head">Feed rate F × removal rate k</h2><div id="atlas-grid" class="atlas-grid" role="group" aria-label="Feed and kill parameter combinations">Loading numerical fields…</div></section>
     <section class="panel atlas-detail"><h2 id="atlas-selection">Selected field</h2><canvas id="surface" width="520" height="385" role="img" aria-label="Rotatable three-dimensional concentration surface"></canvas>
     <label class="control-label" for="rotation">Rotate surface<input type="range" id="rotation" min="0" max="360" value="37"></label><div id="atlas-properties"></div></section></div>
@@ -158,6 +159,10 @@ function atlas(root) {
 
 const benchmarkInfo = {
   pilot:{name:"Reproduced v0.1 pilot",file:"pilot/results.csv",p:"data_p",mode:"failure"},
+  exact:{name:"v0.3 exact enumeration",file:"v03_exact/results.csv",p:"weight",mode:"exact"},
+  v03:{name:"v0.3 paired holdout",file:"v03_holdout/results.csv",p:"data_p",mode:"paired",group:"noise"},
+  detectors:{name:"v0.3 noisy detector graphs",file:"v03_detectors/results.csv",p:"p",mode:"dem",group:"model"},
+  profile:{name:"v0.3 CPU profile",file:"v03_profile/results.csv",p:"data_p",mode:"profile"},
   holdout:{name:"Held-out field comparison",file:"holdout/results.csv",p:"data_p",mode:"failure"},
   clustering:{name:"Union–find growth reference",file:"clustering/results.csv",p:"data_p",mode:"failure"},
   runtime:{name:"End-to-end CPU timings",file:"runtime/results.csv",p:"data_p",mode:"runtime"},
@@ -167,14 +172,18 @@ function benchmarks(root) {
   root.innerHTML=page("Benchmarks","Paired logical outcomes, residual syndromes and measured decoder costs from the archived experiments.")+`
     <section class="panel"><div class="fields benchmark-tools">
       <label>Study<select id="study">${Object.entries(benchmarkInfo).map(([key,value])=>`<option value="${key}">${value.name}</option>`).join("")}</select></label>
-      <label>Distance<select id="bench-distance"></select></label><label>Fault probability<select id="bench-p"></select></label>
+      <label>Distance<select id="bench-distance"></select></label><label><span id="bench-axis">Fault probability</span><select id="bench-p"></select></label>
+      <label id="bench-group-label" hidden>Model<select id="bench-group"></select></label>
+      <label id="bench-seed-label" hidden>Seed block<select id="bench-seed"></select></label>
     </div><div id="bench-contents" aria-live="polite">Loading benchmark…</div><a class="button" id="bench-download" href="./data/pilot/results.csv" download>Download study CSV</a></section>
     <p class="page-bottom"><a href="#notes">Evaluation methods and negative results</a>. Timing and logical rates use different protocols; the study selector names the source.</p>`;
   const query=id=>root.querySelector("#"+id);
   const study=query("study"), dField=query("bench-distance"), pField=query("bench-p"), output=query("bench-contents");
   let active=true, loader=0;
   const label = key => ({mwpm:"MWPM",adjacent:"Adjacent CA",diffusion:"Diffusion",
-    adjacent_mwpm:"Adjacent + MWPM",diffusion_mwpm:"Diffusion + MWPM"})[key] ||
+    adjacent_mwpm:"Adjacent + MWPM",diffusion_mwpm:"Diffusion + MWPM",
+    tagged_certified:"Certified wave",tagged_certified_hybrid:"Certified wave + MWPM",
+    v02_diffusion_hybrid:"v0.2 diffusion + MWPM"})[key] ||
     methodNames[key] || (key ? key.replaceAll("_"," ") : "MWPM");
   const select=(field,values,formatter)=>field.innerHTML=values.map(value=>`<option value="${value}">${formatter(value)}</option>`).join("");
   async function refresh() {
@@ -183,30 +192,61 @@ function benchmarks(root) {
       const group=benchmarkInfo[study.value], rows=csv(await read(group.file));
       if (!active || id!==loader) return;
       const unique=key=>Array.from(new Set(rows.map(row=>row[key])));
-      select(dField,unique("distance"),value=>value);
-      select(pField,unique(group.p),pct);
+      const groupField=query("bench-group"), seedField=query("bench-seed");
+      const byGroup=Boolean(group.group), bySeed=byGroup && "seed" in rows[0];
+      query("bench-group-label").hidden=!byGroup;query("bench-seed-label").hidden=!bySeed;
+      query("bench-axis").textContent=group.mode==="exact"?"Error weight":"Fault probability";
+      if (byGroup) select(groupField,unique(group.group),value=>value.replaceAll("_"," "));
+      if (bySeed) select(seedField,unique("seed"),value=>value);
+      const filter=()=>rows.filter(row=>(!byGroup||row[group.group]===groupField.value) &&
+        (!bySeed||row.seed===seedField.value));
+      function options() {
+        const filtered=filter();
+        const distances=Array.from(new Set(filtered.map(row=>row.distance)));
+        select(dField,distances,value=>value);
+        probabilities();
+      }
+      function probabilities() {
+        const values=Array.from(new Set(filter().filter(row=>row.distance===dField.value).map(row=>row[group.p])));
+        select(pField,values,group.mode==="exact" ? value=>value : pct);
+      }
+      options();
       query("bench-download").href=asset(group.file);
       if (study.value === "pilot" || study.value === "runtime") {
-        dField.value="13"; pField.value="0.06";
+        dField.value="13"; probabilities(); pField.value="0.06";
       }
+      if (study.value === "exact") pField.value="2";
       function render() {
-        const chosen=rows.filter(row=>row.distance===dField.value && row[group.p]===pField.value);
+        const chosen=filter().filter(row=>row.distance===dField.value && row[group.p]===pField.value);
         const metric=row=>group.mode==="runtime" ? Number(row.cpu_us_per_shot) :
-          Number(row.failure_rate ?? row.total_failure ?? row.logical_failures/row.shots);
-        const fmt=group.mode==="runtime" ? n=>`${n.toFixed(1)} µs` : pct;
+          group.mode==="profile" ? Number(row.median_us_per_batch) :
+          group.mode==="dem" ? Number(row.tagged_failures)/Number(row.shots) :
+          Number(row.failure_rate ?? row.final_failure ?? row.total_failure ??
+            ((Number(row.logical_failures)+Number(row.uncleared??0))/Number(row.shots)));
+        const fmt=["runtime","profile"].includes(group.mode) ? n=>`${n.toFixed(1)} µs` : pct;
         const max=Math.max(...chosen.map(metric),1e-7);
         const head=group.mode==="runtime" ? ["Decoder","µs/shot","Paired slowdown","Fallback"] :
+          group.mode==="profile"?["Decoder","Median µs/batch","p95 µs/batch","Shots/s"]:
+          group.mode==="dem"?["Shots","MWPM failures","Tagged failures","Detectors sent"]:
+          group.mode==="exact"?["Decoder","Cases","Uncleared","Logical failures","Fallback"]:
+          group.mode==="paired"?["Decoder","Shots","Local uncleared","Final logical","95% interval"]:
           ["Decoder","Shots","Uncleared","Logical failures","95% interval"];
         const rowCells=row=>group.mode==="runtime" ?
           [label(row.decoder),fmt(metric(row)),Number(row.paired_slowdown).toFixed(2)+"×",row.fallback_shots] :
+          group.mode==="profile"?[label(row.decoder),fmt(metric(row)),fmt(Number(row.p95_us_per_batch)),Number(row.shots_per_second).toFixed(0)]:
+          group.mode==="dem"?[row.shots,row.mwpm_failures,row.tagged_failures,row.fallback_detectors]:
+          group.mode==="exact"?[label(row.decoder),row.shots,row.uncleared,row.logical_failures,row.fallback]:
+          group.mode==="paired"?[label(row.decoder),row.shots,row.local_uncleared||"—",row.final_logical,pct(row.wilson_low)+"–"+pct(row.wilson_high)]:
           [label(row.decoder),row.shots,row.syndrome_failures ?? row.budget_exhausted ?? "—",row.logical_failures,
             pct(row.failure_ci_low ?? row.wilson_low)+"–"+pct(row.failure_ci_high ?? row.wilson_high)];
         output.innerHTML=`<div class="benchmark-plot" aria-label="Selected rates">${chosen.map(row=>`
-          <div class="bar-row"><span>${label(row.decoder)}</span><div class="bar"><i style="width:${metric(row)/max*100}%"></i></div><span>${fmt(metric(row))}</span></div>`).join("")}</div>
+          <div class="bar-row"><span>${group.mode==="dem"?"Tagged hybrid":label(row.decoder)}</span><div class="bar"><i style="width:${metric(row)/max*100}%"></i></div><span>${fmt(metric(row))}</span></div>`).join("")}</div>
           <div class="table-wrap"><table><thead><tr>${head.map(col=>`<th scope="col">${col}</th>`).join("")}</tr></thead><tbody>
           ${chosen.map(row=>`<tr>${rowCells(row).map((value,i)=>`<td class="${i?"num":""}">${value}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
       }
-      render(); dField.onchange=render; pField.onchange=render;
+      render();
+      dField.onchange=()=>{probabilities();render();};pField.onchange=render;
+      groupField.onchange=()=>{options();render();};seedField.onchange=()=>{options();render();};
     } catch(error) {if(active&&id===loader)output.textContent=error.message;}
   }
   study.onchange=refresh;
@@ -216,6 +256,7 @@ function benchmarks(root) {
 
 const content = {
   library:["Decoder library","Recovery policies and the information each decoder can use.",`
+    <h2>Certified tagged waves</h2><p>Each defect launches a labeled, bounded front. The decoder enumerates adjacent perfect pairings inside small even components, then checks the cycle space of their joint support. Isolated reciprocal second-hop partners may also commit. The certificate checks the boundary identity <math aria-label="boundary of C equals S"><mo>∂</mo><mi>C</mi><mo>=</mo><mi>S</mi></math> and the cut parity shared by the candidate chains. The unknown physical error still determines the logical outcome.</p>
     <h2>Minimum-weight matching</h2><p>Pair defects by shortest weighted paths, allowing a path to a spatial boundary on the planar graph. The Python reference uses PyMatching. The browser demonstrator minimizes chain weight by exhaustive subset dynamic programming, with a sixteen-defect cap.</p>
     <h2>Adjacent-pair automaton</h2><p>Each edge-color phase flips an edge if both endpoints are occupied. Edge flips are XORed into the accumulated recovery.</p>
     <h2>Damped diffusion</h2><p><code>u′ = s + r[(1 − D)u + D·mean(neighbors)]</code>. A defect can hop toward the strongest unoccupied neighbor when the score breaks a tie. Fixed direction priority arbitrates collisions.</p>
@@ -223,11 +264,12 @@ const content = {
     <h2>Soft matching</h2><p>Python experiments discount edge costs according to the two endpoint concentrations before solving matching. The correction comes from one global solve. The field scores are heuristic and have no calibrated likelihood interpretation.</p>
     <p><a href="${repository}/blob/main/docs/design.md">Geometry, chain algebra and update schedule ↗</a></p>`],
   notes:["Research notes","Exact counterexamples, reproduced results and open questions.",`
+    <h2>Topology-aware recovery</h2><p><a href="#failures">Inspect all twenty winding failures →</a> · <a href="#conditioned">Compare the matched excitation fields →</a> · <a href="#detectors">Explore a Stim detector trajectory →</a></p>
     <h2>A two-fault counterexample</h2><p>Two horizontal faults on a distance-five torus produce four defects. The adjacent rule chooses the edge between the two inner defects. Diffusion closes the remaining route across the periodic seam, creating a recovery that differs from MWPM by a winding loop.</p>
     <p><a href="?witness=1#laboratory">Replay the exact witness in the lab →</a> · <a href="./data/holdout/witness.json" download>Download witness JSON</a></p>
     <h2>Fallback is a workload measure</h2><p>Local updates reduced the number of defect endpoints reaching matching. Timed batches include the local work, syndrome bookkeeping, and any matching call. These measurements showed increased CPU cost for diffusion.</p>
     <h2>Field morphology and logical accuracy</h2><p>The atlas links autonomous pattern descriptors to a separate paired decoder experiment. It is an exploratory look at a small parameter grid. Correlation here does not establish a phase transition or a causal decoding mechanism.</p>
-    <p><a href="${repository}/blob/main/docs/research-report.md">Full research report ↗</a> · <a href="${repository}/blob/main/docs/literature.md">Primary-source literature review ↗</a></p>`],
+    <p><a href="${repository}/blob/main/docs/v03-report.md">v0.3 research report ↗</a> · <a href="${repository}/blob/main/docs/research-report.md">v0.2 research report ↗</a> · <a href="${repository}/blob/main/docs/literature.md">Primary-source literature review ↗</a></p>`],
   docs:["Documentation","Installation, reproduction commands and the Python API.",`
     <h2>Install from a checkout</h2><pre><code>python -m pip install -e ".[research,test]"
 mqd run configs/toric_pilot.toml runs/toric_pilot
@@ -253,7 +295,9 @@ function route() {
     main.innerHTML=page(head,sub)+`<article class="prose">${body}</article>`;
     title=head;cleanup=()=>{};
   } else {
-    const views={home:[home,""],laboratory:[mountLab,"Laboratory"],atlas:[atlas,"Atlas"],benchmarks:[benchmarks,"Benchmarks"]};
+    const views={home:[home,""],laboratory:[mountLab,"Laboratory"],atlas:[atlas,"Atlas"],benchmarks:[benchmarks,"Benchmarks"],
+      failures:[exactExplorer,"Failure explorer"],conditioned:[conditionalAtlas,"Syndrome-conditioned atlas"],
+      detectors:[detectorExplorer,"Detector spacetime"]};
     const [view,name]=views[path]||views.home;
     title=name;cleanup=view(main)||(()=>{});
   }

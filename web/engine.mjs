@@ -1,3 +1,5 @@
+import {tagged} from "./wave.mjs";
+
 /** Code-capacity X sector. The browser exact matcher is limited to 16 defects. */
 export const MATCH_CAP = 16;
 
@@ -169,12 +171,22 @@ function fieldSteps(directions, source, opts, nonlinear, emit) {
 export function decode(graph, syndrome, opts) {
   const start = performance.now();
   const occupancy = syndrome.slice(), correction = graph.edges.map(() => 0), frames = [];
-  const capture = (label, field = null) => {
-    frames.push({label, syndrome:occupancy.slice(), correction:correction.slice(), field});
+  const capture = (label, field = null, wave = null) => {
+    frames.push({label, syndrome:occupancy.slice(), correction:correction.slice(), field, wave});
   };
   capture("Input syndrome");
   const method = opts.method;
-  if (method !== "mwpm") {
+  if (method.startsWith("tagged")) {
+    if (graph.geometry !== "toric") throw new RangeError("Tagged laboratory rules currently use a toric grid.");
+    const trial=tagged(graph,syndrome,opts,{
+      waveFrame:(tick,tags)=>capture("Tagged wave · tick "+tick,null,{tick,tags}),
+      fieldFrame:field=>capture("Syndrome-conditioned excitation",field),
+    });
+    trial.correction.forEach((bit,i)=>{correction[i]=bit;});
+    const localBoundary=boundary(graph,correction);
+    occupancy.forEach((bit,i)=>{occupancy[i]=bit^localBoundary[i];});
+    capture("Inspect pairing and parity",trial.field,{decisions:trial.decisions});
+  } else if (method !== "mwpm") {
     if (graph.geometry !== "toric") throw new RangeError("Local rules currently use a toric grid.");
     const {directions, phases} = toricStencil(graph);
     function annihilate() {

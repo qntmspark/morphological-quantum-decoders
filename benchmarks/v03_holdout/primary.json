@@ -1,0 +1,14 @@
+{
+  "primary": {
+    "shots": 1536,
+    "candidate_only": 4,
+    "mwpm_only": 0,
+    "difference": 0.0026041666666666665,
+    "interval": [
+      -0.002275416661609145,
+      0.007325796971284611
+    ],
+    "mcnemar_p": 0.125
+  },
+  "invalid_outputs": 0
+}

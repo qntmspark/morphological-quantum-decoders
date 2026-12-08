@@ -9,7 +9,9 @@ import pytest
 from mqd.codes import planar_code, toric_code
 from mqd.decoders import DiffusionRule, LocalToricDecoder, MatchingDecoder
 from mqd.dynamics import GrayScott
+from mqd.excitation import Excitation
 from mqd.recovery import FieldToricDecoder, trace_local
+from mqd.wave import TaggedDecoder
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,3 +51,31 @@ def test_browser_and_python_agree_on_local_chains_and_matching_weight():
         else:
             np.testing.assert_array_equal(chain,reference)
             np.testing.assert_allclose(entry["firstCycleField"],reference_field,atol=1e-11,rtol=1e-11)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node is needed for cross-language validation")
+def test_tagged_browser_matches_certificates_and_excitable_gates():
+    options = {"waveRadius":2,"waveSteps":12,"waveSource":.8,"waveMargin":.004}
+    examples,expected=[],[]
+    rng=np.random.default_rng(44137)
+    for d in (5,9):
+        graph=toric_code(d).x
+        errors=rng.random((52,len(graph.edges)))<.075
+        errors[0]=False
+        errors[0,[1,3]]=True
+        sources=graph.syndrome(errors)
+        local=TaggedDecoder(graph,margin=.004)
+        for method,model in (("tagged",None),("tagged-linear",Excitation("linear")),
+                             ("tagged-nonlinear",Excitation("nonlinear"))):
+            fields=model.potential(sources,d) if model else None
+            corrections=local.decode(sources,fields).corrections
+            for i,source in enumerate(sources):
+                examples.append({"geometry":"toric","distance":d,"source":source.astype(int).tolist(),
+                                 "opts":{"method":method,**options}})
+                expected.append((corrections[i],fields[i] if fields is not None else None))
+    result=subprocess.run(["node","web/validate.mjs"],cwd=ROOT,input=json.dumps(examples),text=True,
+                          capture_output=True,check=True)
+    for browser,(chain,field) in zip(json.loads(result.stdout),expected,strict=True):
+        np.testing.assert_array_equal(browser["correction"],chain)
+        if field is not None:
+            np.testing.assert_allclose(browser["firstCycleField"],field,rtol=1e-11,atol=1e-11)

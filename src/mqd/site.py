@@ -13,6 +13,11 @@ STUDIES = {
     "stim_rotated": "stim_rotated",
     "online": "online",
     "clustering": "clustering",
+    "v03_exact": "v03_exact",
+    "v03_holdout": "v03_holdout",
+    "v03_atlas": "v03_atlas",
+    "v03_profile": "v03_profile",
+    "v03_detectors": "v03_detectors",
 }
 
 
@@ -24,7 +29,9 @@ def build_site(repo: Path, destination: Path) -> Path:
     if destination.is_relative_to(public):
         raise ValueError("the output folder must be outside the web source folder")
     destination.mkdir(parents=True, exist_ok=True)
-    for filename in ("index.html", "style.css", "app.mjs", "lab.mjs", "engine.mjs", "worker.mjs"):
+    for filename in (
+        "index.html","style.css","app.mjs","lab.mjs","engine.mjs","worker.mjs","wave.mjs","research-v03.mjs",
+    ):
         copy2(public / filename, destination / filename)
     for name, directory in STUDIES.items():
         copytree(repo / "benchmarks" / directory, destination / "data" / name, dirs_exist_ok=True)
