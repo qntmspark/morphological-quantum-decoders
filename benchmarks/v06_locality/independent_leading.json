@@ -1,0 +1,30 @@
+[
+  {
+    "distance": 7,
+    "weight": 4,
+    "radius": 1,
+    "faults": 3612280,
+    "single": 1470,
+    "simultaneous": 1470,
+    "sequential": 1470,
+    "any_single": 1078,
+    "marked_single": 1078,
+    "endpoint_lex_single": 1470,
+    "endpoint_lex_sequential": 1470,
+    "tie_sensitive": 0
+  },
+  {
+    "distance": 7,
+    "weight": 4,
+    "radius": 2,
+    "faults": 3612280,
+    "single": 490,
+    "simultaneous": 490,
+    "sequential": 490,
+    "any_single": 0,
+    "marked_single": 0,
+    "endpoint_lex_single": 490,
+    "endpoint_lex_sequential": 490,
+    "tie_sensitive": 0
+  }
+]

@@ -2,6 +2,7 @@ import {mountLab,methodNames} from "./lab.mjs";
 import {conditionalAtlas,detectorExplorer,exactExplorer} from "./research-v03.mjs";
 import {confidenceView,pathwayView,streamingView} from "./research-v04.mjs";
 import {ambiguityView} from "./research-v05.mjs";
+import {localityView} from "./research-v06.mjs";
 
 const main = document.querySelector("main");
 const repository = "https://github.com/qntmspark/morphological-quantum-decoders";
@@ -42,7 +43,7 @@ function home(root) {
       </div>
     </section>
     <section class="band" aria-label="Research result">
-      <b>v0.5 research</b><p>Two faults can look identical locally while requiring opposite decisions. Explore the toric witnesses, exact logical probabilities, and measured cost of committing early.</p><a href="#ambiguity">Explore logical ambiguity <span aria-hidden="true">↗</span></a>
+      <b>v0.6 research</b><p>Compare the guard needed to protect low-weight correction, the leading failure count, and the full matching optimum.</p><a href="#locality">Explore locality bounds <span aria-hidden="true">↗</span></a>
     </section>
     <section class="index-section">
       <div class="section-head"><h2>Explore the research</h2></div>
@@ -266,6 +267,8 @@ const content = {
     <h2>Soft matching</h2><p>Python experiments discount edge costs according to the two endpoint concentrations before solving matching. The correction comes from one global solve. The field scores are heuristic and have no calibrated likelihood interpretation.</p>
     <p><a href="${repository}/blob/main/docs/design.md">Geometry, chain algebra and update schedule ↗</a></p>`],
   notes:["Research notes","Exact counterexamples, reproduced results and open questions.",`
+    <h2>Sharp locality bounds</h2><p><a href="#locality">Explore locality bounds →</a> ·
+    <a href="${repository}/blob/main/research/v06/manuscript.md">v0.6 working manuscript ↗</a></p>
     <h2>Logical ambiguity and certified recovery</h2><p><a href="#ambiguity">Explore logical ambiguity →</a> ·
     <a href="${repository}/blob/main/research/v05/report.md">v0.5 research report ↗</a></p>
     <h2>Correlated noise and confidence</h2><p><a href="#confidence">Reliability and risk versus coverage →</a> ·
@@ -308,7 +311,7 @@ function route() {
       failures:[exactExplorer,"Failure explorer"],conditioned:[conditionalAtlas,"Syndrome-conditioned atlas"],
       detectors:[detectorExplorer,"Detector spacetime"],confidence:[confidenceView,"Recovery confidence"],
       pathways:[pathwayView,"Competing pathways"],streaming:[streamingView,"Causal spacetime"],
-      ambiguity:[ambiguityView,"Logical ambiguity"]};
+      ambiguity:[ambiguityView,"Logical ambiguity"],locality:[localityView,"Locality bounds"]};
     const [view,name]=views[path]||views.home;
     title=name;cleanup=view(main)||(()=>{});
   }

@@ -4,8 +4,8 @@ title: "Morphological Quantum Decoders"
 type: software
 authors:
   - name: "Morphological Quantum Decoders contributors (qntmspark)"
-version: 0.5.0
-date-released: 2026-12-07
+version: 0.6.0
+date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/qntmspark/morphological-quantum-decoders"
 url: "https://qntmspark.github.io/morphological-quantum-decoders/"

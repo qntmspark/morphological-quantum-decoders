@@ -1,6 +1,6 @@
 # Morphological Quantum Decoders
 
-[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [v0.5 technical report](research/v05/report.md) · [Experiment ledger](research/v05/ledger.md) · [Novelty audit](research/v05/novelty.md)
+[Launch the locality explorer](https://qntmspark.github.io/morphological-quantum-decoders/#locality) · [v0.6 working manuscript](research/v06/manuscript.md) · [Experiment ledger](research/v06/ledger.md) · [Prior-work audit](research/v06/novelty.md)
 
 ![Numerical Gray–Scott concentrations and a curling FitzHugh–Nagumo front on periodic grids](benchmarks/morphology/banner.png)
 
@@ -31,9 +31,13 @@ python scripts/run_online.py runs/online/results.csv
 python scripts/run_stim.py runs/stim/results.csv
 ```
 
-Each command that writes an experiment requires a fresh destination. The [v0.5 ledger](research/v05/ledger.md) gives the current scripts and archived outputs. The [v0.3 ledger](docs/v03-ledger.md) and [v0.4 ledger](docs/v04-ledger.md) give the original experiments. Commands for loading syndromes, replaying corrections and evaluating logical risk are in the [Python API guide](docs/api.md).
+Each command that writes an experiment requires a fresh destination. The [v0.6 ledger](research/v06/ledger.md) gives the locality scripts and archived outputs. Earlier experiments are documented in the [v0.5 ledger](research/v05/ledger.md), [v0.4 ledger](docs/v04-ledger.md), and [v0.3 ledger](docs/v03-ledger.md). Commands for loading syndromes, replaying corrections and evaluating logical risk are in the [Python API guide](docs/api.md).
 
 ## What the experiments found
+
+- **Three distinct guard guarantees.** On an odd torus of distance $d=2m+1$, adjacent-pair predecoding needs radius $\lfloor m/2\rfloor$ to correct all faults through weight $m$, $\lceil m/2\rceil$ to preserve the leading MWPM coefficient, and $m$ to preserve optimum cost on every syndrome. The complete distance-seven census gives 1,470 weight-four failures at radius one and 490 at radius two. [Theorem and proofs](research/v06/theory.md) · [Verification ledger](research/v06/ledger.md)
+
+### Preserved v0.5 findings
 
 - **The empty-guard threshold is sharp on an odd torus.** For adjacent pairing under uniform minimum-weight matching, a guard of radius ⌊d/2⌋ suffices. A smaller guard can hide exterior defects that make the same commitment logically harmful. [Proofs](research/v05/theory.md) · [Interactive ambiguity explorer](https://qntmspark.github.io/morphological-quantum-decoders/#ambiguity)
 - **Predicting logical commitment risk did not establish a practical nonlinear advantage.** On 49,152 paired strings trials the nonlinear Brier improvement over matched linear was about 0.000088, below the frozen 0.002 target. [Primary result](benchmarks/v05_risk/primary.json)

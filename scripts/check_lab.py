@@ -142,7 +142,31 @@ def check(url, channel):
         expect(page.get_by_role("heading", name="Decoder laboratory")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors, errors
-        print("Home, witnesses, atlases, detector graphs, causal trace, logical ambiguity, MathML, downloads, mobile, and console passed.")
+        page.get_by_role("link",name="Research",exact=True).click()
+        page.get_by_role("link",name=re.compile("Explore locality bounds")).click()
+        expect(page.get_by_role("heading",name="Locality bounds",exact=True)).to_be_visible()
+        expect(page.locator("#local-status")).to_contain_text("Logical winding x")
+        expect(page.locator("#local-order")).to_contain_text("1,470 at weight 4")
+        page.get_by_role("button",name="Coefficient guard",exact=True).click()
+        expect(page.get_by_label("Guard radius",exact=True)).to_have_value("2")
+        expect(page.locator("#local-status")).to_contain_text("Corrected")
+        page.get_by_label("Toric distance",exact=True).select_option("9")
+        page.get_by_label("Winding witness").select_option("two")
+        expect(page.locator("#local-status")).to_contain_text("2 / 2")
+        page.get_by_label("Commitment schedule").select_option("sequential")
+        expect(page.locator("#local-status")).to_contain_text("0 / 2")
+        page.get_by_role("button",name="Advance replay").click()
+        expect(page.locator("#local-status")).to_contain_text("1 / 2")
+        page.get_by_role("button",name="Advance replay").click()
+        page.get_by_role("button",name="Advance replay").click()
+        expect(page.locator("#local-status")).to_contain_text("Logical winding x")
+        page.get_by_text("Why the correction guard works",exact=True).click()
+        expect(page.locator("main math")).to_be_visible()
+        with page.expect_download() as event:
+            page.get_by_role("link",name="Download the exhaustive census").click()
+        assert event.value.path().read_text(encoding="utf-8").startswith("distance,weight,radius,faults,")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        print("Home, witnesses, atlases, causal trace, locality schedules, MathML, downloads, mobile, and console passed.")
 
 
 if __name__ == "__main__":

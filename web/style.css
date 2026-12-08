@@ -202,6 +202,8 @@ td.num {font-family:var(--mono); text-align:right}
 .v05-chart { display: block; width: 100%; margin-top: .3rem; }
 .v05-chart text { fill: #dfcde7; font: 12px monospace; }
 .v05-risk tbody th { text-align: left; }
+.v06-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 .8rem; }
+.v06-presets button { font-size:.83rem; }
 @media (max-width: 850px) {
   .v05-scene, .v05-risk { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }

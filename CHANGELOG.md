@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-08
+
+- Proved distinct sharp radii for preserving low-weight correction, the leading logical failure coefficient, and the full matching optimum on the odd square torus.
+- Derived the exact minimum failing order with a commitment cap and the schedule-specific leading counts for one commitment.
+- Cross-checked the fault census using a standalone exact pairing solver and the repository matcher.
+- Added weighted and relative-boundary budget certificates, a locality explorer, and a working manuscript with a prior-work audit.
+
 ## 0.5.0 — 2026-12-07
 
 - Proved a sharp adjacent-pair guard threshold on the odd square torus and checked frozen-edge winding counterexamples.

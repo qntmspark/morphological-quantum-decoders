@@ -1,0 +1,10 @@
+distance,cost_radius,correction_radius,coefficient_radius,cost_sites,correction_sites,coefficient_sites,partial_budget_sites
+3,1,0,1,7,2,7,2
+5,2,1,1,17,8,8,5
+7,3,1,2,31,8,18,8
+9,4,2,2,49,18,18,13
+11,5,2,3,71,18,32,18
+13,6,3,3,97,32,32,25
+15,7,3,4,127,32,50,32
+17,8,4,4,161,50,50,41
+19,9,4,5,199,50,72,50

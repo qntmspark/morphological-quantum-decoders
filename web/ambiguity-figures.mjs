@@ -20,6 +20,7 @@ export function torus(canvas,witness,index,show,rotation){
       planeY*Math.sin(tilt)+alt*Math.cos(tilt)];
   }
   const selected=witness.cases[index], mask=new Set(witness.visible);
+  const marks=new Set(witness.marked_edges??[witness.marked_edge]);
   const fault=new Set(selected.fault), counter=new Set(selected.forced);
   const segments=[];
   for(let y=0;y<d;y++)for(let x=0;x<d;x++){
@@ -27,7 +28,7 @@ export function torus(canvas,witness,index,show,rotation){
     for(const axis of [0,1]){
       const points=Array.from({length:7},(_,t)=>point(x+(axis===0?t/6:0),y+(axis===1?t/6:0)));
       const edge=axis*d*d+i;
-      const marked=edge===witness.marked_edge;
+      const marked=marks.has(edge);
       const local=mask.has(i)&&mask.has(axis===0?y*d+(x+1)%d:((y+1)%d)*d+x);
       let stroke=local?"#725783":"#40324d", width=local?2:1;
       if(show&&counter.has(edge)){stroke=violet;width=3.1;}
