@@ -1,0 +1,25 @@
+# Literature and first decoder choices
+
+This is a targeted literature review for the initial architecture. It follows primary work in topological decoding, local dynamics, and reaction–diffusion computation. Reported thresholds belong to their authors' codes, noise conventions, schedules and decoders.
+
+## Topological decoding and reference algorithms
+
+Dennis, Kitaev, Landahl and Preskill formulate topological recovery using error chains, homology and a space-time treatment of measurement faults. That distinction between a closed residual chain and a topologically trivial residual motivates the benchmark's separate clearance and logical counters. [Topological quantum memory](https://arxiv.org/abs/quant-ph/0110143)
+
+Sparse blossom gives a maintained exact MWPM baseline for a graphlike detector model. Union–find uses a different recovery mechanism, growing and merging clusters before extracting a recovery. Its almost-linear worst-case bound makes it the appropriate next comparator for any claim that morphology handles residual clusters efficiently. [Higgott and Gidney, Sparse Blossom](https://quantum-journal.org/papers/q-2025-01-20-1600/) · [Delfosse and Nickerson, almost-linear decoding](https://arxiv.org/abs/1709.06218)
+
+## Local, field-based and neural decoders
+
+Harrington's hierarchical cellular decoder and the simulation by Breuckmann and colleagues already establish finite-speed local processing for the two-dimensional toric code as a research direction, including noisy measurements. The simple adjacent-pair control in this repository tests the immediate effect of local cancellation. Reproducing Harrington requires its hierarchy, synchronization and memory model. [Harrington's thesis](https://thesis.caltech.edu/1747/) · [Breuckmann et al., local toric decoders](https://arxiv.org/abs/1609.00510)
+
+Herold and colleagues use local field relaxation to generate an attractive interaction, then move defects according to field information. They examine the effect of field dimension and relaxation relative to defect updates, and later study a dynamical noisy-syndrome setting. The present linear field control shares their central mechanism. Its bounded reset, local arbitration and explicit residual-matching comparisons define the experimental treatment. [Herold et al., field-generating cellular automata](https://www.nature.com/articles/npjqi201510) · [Herold et al., fault-tolerant setting](https://arxiv.org/abs/1511.05579)
+
+Lake's offline message-passing decoder has a threshold proof and polylogarithmic average-case runtime under its assumptions. The active version studies simulated confinement with noisy measurements and polylogarithmic noiseless local storage. The SCALA preprint studies simple nearest-neighbor signals with a size-dependent global reset schedule and finds different behavior under code-capacity and phenomenological noise. These are close prior work for any front-based or signaling approach. A comparison needs to report reset policy, field state, messages and average versus worst-case depth. [Lake, offline message passing](https://arxiv.org/abs/2506.03266v4) · [Lake, active simulated confinement](https://arxiv.org/abs/2510.08056v3) · [Winter, Guedes and Müller, SCALA](https://arxiv.org/abs/2604.21866v2)
+
+Bausch and colleagues use a recurrent transformer to learn surface-code decoding. It is a useful reference for temporal history and model mismatch. A direct comparison needs a common circuit or phenomenological noise model, a defined training budget and a matched hardware timing protocol. [Bausch et al., recurrent neural decoder](https://arxiv.org/abs/2310.05900)
+
+## Pattern dynamics and an evaluable next hypothesis
+
+Turing showed how reaction and diffusion can destabilize a homogeneous state and generate spatial structure. Steinbock, Tóth and Showalter demonstrated path finding in an excitable chemical medium by using propagating waves and time information. These sources motivate testing a syndrome-seeded arrival-time field with refractory state. They leave defect parity, recovery-chain construction, homology and conflict handling to the decoder design. [Turing, The Chemical Basis of Morphogenesis](https://doi.org/10.1098/rstb.1952.0012) · [Steinbock et al., optimal paths from chemical waves](https://pubmed.ncbi.nlm.nih.gov/17813917/)
+
+The most direct next test is whether refractory state or anisotropy reduces bad pairings at equal communication depth and local state budget. Compare each change against the linear field, an adjacent-pair control, and a published local signaling or growth rule. Measure whether it clears more syndrome without increasing closed logical failures. Use a rotational check at zero bias and aligned versus misaligned anisotropy under spatially anisotropic noise. Calling nearest-neighbor field attraction, wavefront growth or cluster merging “morphological” leaves each algorithm's novelty unchanged. A defensible contribution would come from a distinct update mechanism or from reproducible evidence about a controlled trade-off.

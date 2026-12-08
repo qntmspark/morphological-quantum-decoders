@@ -1,0 +1,15 @@
+geometry = "toric"
+distances = [5, 9, 13]
+probabilities = [0.02, 0.04, 0.06, 0.08, 0.10]
+shots = 4000
+seed = 470201
+decoders = ["mwpm", "adjacent", "diffusion", "adjacent_mwpm", "diffusion_mwpm"]
+pauli_fractions = [1.0, 0.0, 0.0]
+batch_size = 128
+
+[diffusion]
+cycles = 3
+steps = 4
+diffusion = 0.0
+retention = 0.85
+margin = 1e-12

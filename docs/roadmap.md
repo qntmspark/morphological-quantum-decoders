@@ -1,0 +1,11 @@
+# Research roadmap
+
+| Stage | Implementation | Evidence required to advance |
+| --- | --- | --- |
+| 1. Foundation | Done for toric and unrotated planar graphs, physical Pauli noise, phenomenological readout noise and sectorwise MWPM | Preserve CSS invariants, match the exact small-graph oracle and verify spacetime syndromes by explicit readout differencing. Add an independent circuit-derived reference before circuit studies. |
+| 2. Local controls | Adjacent-pair rule, finite-depth damped diffusion, residual hybrids and the zero-diffusion ablation are implemented | Add an independent union–find or published signaling implementation. Record perturbations under edge-color schedule, reflections, translations, precision and depth. Assess held-out logical failures and fallback separately. |
+| 3. Excitable or anisotropic fields | Prototype one refractory front rule with explicit recovery-edge updates, then a directional variant | Match the baseline's stencil depth and document per-cell memory. Disable each ingredient separately. Preserve counterexample syndromes and compare discordant paired outcomes. |
+| 4. Repeated rounds | Keep the verified spacetime matching baseline and add a causal local decoder with temporal state | Limit visibility to available measurements, define terminal behavior and report latency per measurement round. Separate phenomenological and circuit-level results. |
+| 5. Scaling and model robustness | Extend distances, probability resolution, depolarizing bias, measurement rates and then correlated or circuit-level faults | Freeze the study plan and holdout seed before running. Report pointwise uncertainty, paired effects, enough observed failures, and sensitivity to distance range. Treat changes in finite-distance ordering as descriptive until a scaling model is supported. |
+
+For the next comparisons, use effective failure as the primary endpoint for standalone rules and logical failure for complete decoders. For hybrids, examine paired risk and fallback fraction together. Choose the smallest sample size and range of distances from a target confidence precision and expected failure rate. Save each configuration, counts and negative outcome under a distinct run identifier.

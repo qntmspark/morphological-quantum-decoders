@@ -1,0 +1,48 @@
+{
+  "config": {
+    "geometry": "planar",
+    "distances": [
+      3,
+      5,
+      7
+    ],
+    "probabilities": [
+      0.0,
+      0.04
+    ],
+    "shots": 2000,
+    "seed": 470202,
+    "decoders": [
+      "mwpm"
+    ],
+    "rounds": 5,
+    "measurement_probabilities": [
+      0.0,
+      0.02
+    ],
+    "pauli_fractions": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "batch_size": 128,
+    "diffusion": {
+      "cycles": 3,
+      "steps": 4,
+      "diffusion": 0.8,
+      "retention": 0.85,
+      "margin": 1e-12
+    }
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "rng": "PCG64",
+  "source_sha256": "219434b09887dc438596077d6fc941106ac3cd847ee88f8cecaa19d943c9427e",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pymatching": "2.4.0",
+    "scipy": "1.18.1"
+  },
+  "results_sha256": "598b75887b45268c24eaac63d6b1158d612fc18bb0e6138b1aefb96bca1ee1ee"
+}

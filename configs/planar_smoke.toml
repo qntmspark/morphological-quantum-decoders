@@ -1,0 +1,9 @@
+geometry = "planar"
+distances = [3, 5, 7]
+probabilities = [0.0, 0.04]
+measurement_probabilities = [0.0, 0.02]
+rounds = 5
+shots = 2000
+seed = 470202
+decoders = ["mwpm"]
+pauli_fractions = [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
