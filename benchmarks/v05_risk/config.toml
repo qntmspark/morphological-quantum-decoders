@@ -1,0 +1,42 @@
+# Frozen before holdout generation.
+training_seed = 550211
+calibration_seed = 550223
+holdout_seeds = [551101, 551123, 551129]
+distance = 9
+primary = "strings"
+training_per_cell = 8192
+calibration_per_cell = 8192
+holdout_primary_per_seed = 16384
+holdout_other_per_seed = 4096
+brier_meaningful = 0.002
+risk_budget = 0.005
+bootstrap_draws = 3000
+score_cutoffs = [-1.0, -0.025, -0.01, 0.0, 0.005, 0.01, 0.02, 0.04, 0.07, 0.10, 0.20, 1.0]
+guards = [1, 2, 3, 4]
+field_steps = 12
+field_dt = 0.20
+
+[[cells]]
+name = "independent"
+p = 0.055
+length = 1
+
+[[cells]]
+name = "pairs"
+p = 0.055
+length = 2
+
+[[cells]]
+name = "strings"
+p = 0.055
+length = 3
+
+[[cells]]
+name = "bursts"
+p = 0.060
+length = 3
+
+[[cells]]
+name = "drifting_hotspot"
+p = 0.055
+length = 3

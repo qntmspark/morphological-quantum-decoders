@@ -1,0 +1,12 @@
+{
+  "cell": "strings",
+  "physical_shots": 49152,
+  "proposals": 41933,
+  "difference": -8.753663352173989e-05,
+  "interval": [
+    -9.815662298181127e-05,
+    -7.70431289815287e-05
+  ],
+  "practical_reduction": 0.002,
+  "calibration_logical_budget": 0.005
+}

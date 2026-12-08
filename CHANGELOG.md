@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-07
+
+- Proved a sharp adjacent-pair guard threshold on the odd square torus and checked frozen-edge winding counterexamples.
+- Added an exact homology-resolved posterior and a paired study of logical commitment risk, including a causal first-retirement control.
+- Extended exact physical and latent fault-order analysis, archived publication figures, and added the logical ambiguity explorer.
+- Preserved earlier releases and documented the limited practical value of nonlinear forecasts under the frozen protocol.
+
 ## 0.4.1 — 2026-12-07
 
 - Enable detector and playback toggles after their archived data are ready. The browser check exercises the detector toggle with its data request held open.

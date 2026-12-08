@@ -1,6 +1,6 @@
 # Morphological Quantum Decoders
 
-[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [v0.4 research report](docs/v04-report.md) · [Experiment ledger](docs/v04-ledger.md) · [Evidence matrix](docs/v04-evidence.md) · [Literature review](docs/literature.md)
+[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [v0.5 technical report](research/v05/report.md) · [Experiment ledger](research/v05/ledger.md) · [Novelty audit](research/v05/novelty.md)
 
 ![Numerical Gray–Scott concentrations and a curling FitzHugh–Nagumo front on periodic grids](benchmarks/morphology/banner.png)
 
@@ -31,9 +31,15 @@ python scripts/run_online.py runs/online/results.csv
 python scripts/run_stim.py runs/stim/results.csv
 ```
 
-Each command that writes an experiment requires a fresh destination. The [v0.4 ledger](docs/v04-ledger.md) gives the current scripts and archived outputs. The [v0.3 ledger](docs/v03-ledger.md) remains available. Commands for loading a syndrome, replaying a correction, and scoring the logical residual are in the [Python API guide](docs/api.md).
+Each command that writes an experiment requires a fresh destination. The [v0.5 ledger](research/v05/ledger.md) gives the current scripts and archived outputs. The [v0.3 ledger](docs/v03-ledger.md) and [v0.4 ledger](docs/v04-ledger.md) give the original experiments. Commands for loading syndromes, replaying corrections and evaluating logical risk are in the [Python API guide](docs/api.md).
 
 ## What the experiments found
+
+- **The empty-guard threshold is sharp on an odd torus.** For adjacent pairing under uniform minimum-weight matching, a guard of radius ⌊d/2⌋ suffices. A smaller guard can hide exterior defects that make the same commitment logically harmful. [Proofs](research/v05/theory.md) · [Interactive ambiguity explorer](https://qntmspark.github.io/morphological-quantum-decoders/#ambiguity)
+- **Predicting logical commitment risk did not establish a practical nonlinear advantage.** On 49,152 paired strings trials the nonlinear Brier improvement over matched linear was about 0.000088, below the frozen 0.002 target. [Primary result](benchmarks/v05_risk/primary.json)
+- **Uniform odd-torus MWPM has an exact leading count.** The first failed faults are precisely the minimum majority subsets of straight winding lines. At distance seven these give 490 weight-four failures. The exhaustive weight-three check found zero. [Fault-order theory](research/v05/theory.md#exact-leading-coefficient-for-uniform-mwpm-on-an-odd-square-torus)
+
+### Preserved v0.4 findings
 
 - **Matched nonlinear confidence did not establish a logical advantage.** On three-edge correlated faults, nonlinear and linear gating failed on 826 and 830 of 6,144 paired trials. The 95% paired difference interval spans −0.207 to +0.082 percentage points. [Primary comparison](benchmarks/v04_confidence/primary.json)
 - **Modeling correlated fault generators improved the matching reference.** Its 559 failures compare with 1,276 for marginal MWPM on the same strings cell. The nonlinear gate reduced matching endpoints by 34.7% versus generator MWPM, while increasing failures and wall-clock cost. [Confidence and workload](benchmarks/v04_figures/confidence-and-streaming.svg)

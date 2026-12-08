@@ -182,3 +182,26 @@ td.num {font-family:var(--mono); text-align:right}
 @media (prefers-reduced-motion:reduce) {* {scroll-behavior:auto!important}}
 .v04-method { margin-top: 1rem; }
 .v04-method summary { cursor: pointer; font-weight: 650; }
+
+.v05-section { margin: 2.6rem 0; }
+.v05-section [hidden] { display: none; }
+.v05-toolbar { display: flex; gap: .85rem; align-items: end; flex-wrap: wrap; margin: .8rem 0; }
+.v05-toolbar .control-label { flex: 1 1 9.2rem; min-width: 0; }
+.v05-toolbar.compact { margin: .55rem 0 0; }
+.v05-scene { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 1.6rem; }
+.v05-model canvas { display: block; width: 100%; background: #171222; }
+.v05-checkbox { display: flex; align-items: center; gap: .35rem; padding: .42rem 0; }
+.v05-checkbox input { accent-color: #ffd192; }
+.v05-side h3 { margin: 0 0 .8rem; font-size: 1.12rem; }
+.v05-side p, .v05-detail { color: #cabed2; font-size: .9rem; line-height: 1.55; }
+.v05-prob { display: grid; grid-template-columns: 2.6em 1fr 4.6em; align-items: center; gap: .55rem; margin: .5em 0; font: .85rem var(--mono); }
+.v05-prob b { text-align: right; }
+.v05-prob div { height: .54rem; background: #342840; }
+.v05-prob i { display: block; height: 100%; background: #c5a5ee; }
+.v05-risk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+.v05-chart { display: block; width: 100%; margin-top: .3rem; }
+.v05-chart text { fill: #dfcde7; font: 12px monospace; }
+.v05-risk tbody th { text-align: left; }
+@media (max-width: 850px) {
+  .v05-scene, .v05-risk { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}

@@ -24,6 +24,11 @@ STUDIES = {
     "v04_beliefs": "v04_beliefs",
     "v04_figures": "v04_figures",
     "v04_theory": "v04_theory",
+    "v05_oracle": "v05_oracle",
+    "v05_exact": "v05_exact",
+    "v05_risk": "v05_risk",
+    "v05_temporal": "v05_temporal",
+    "v05_figures": "v05_figures",
 }
 
 
@@ -37,7 +42,7 @@ def build_site(repo: Path, destination: Path) -> Path:
     destination.mkdir(parents=True, exist_ok=True)
     for filename in (
         "index.html","style.css","app.mjs","lab.mjs","engine.mjs","worker.mjs","wave.mjs",
-        "research-v03.mjs","research-v04.mjs",
+        "research-v03.mjs","research-v04.mjs","research-v05.mjs","ambiguity-figures.mjs",
     ):
         copy2(public / filename, destination / filename)
     for name, directory in STUDIES.items():

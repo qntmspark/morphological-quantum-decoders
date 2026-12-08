@@ -75,3 +75,23 @@ Install the research extra for SciPy and Stim. `mqd.correlated.controlled_string
 Build `mqd.confidence.PatchPosterior.build(graph, model, edge)` once per queried edge and pass complete measured syndrome rows to `infer`. It indexes only the observed detector subset and returns the probability of that physical edge. `mqd.envelope.adaptive_envelope` returns a correction, attempted support, radius and reason. Its support certificate is conditional on physical error support.
 
 For toric phenomenological increments use `mqd.streaming.RollingDecoder(graph, p, q, shots, lag=3)`. Call `observe(row)` on bool arrays of shape `(shots, detectors)`. The optional returned commit has the retired time, arrival, data edges and forward measurement flips. Only after acquisition call `finalize(perfect_increment)` for logical parity. For a static Stim matching graph, `mqd.circuit_stream.CircuitRolling` declares the successive detector index groups; pass each measured slice to `observe` and use `finalize()` after the scheduled rows. The latter takes no extra readout. [Reproduction ledger](v04-ledger.md)
+
+## Homology probabilities and exchange guards
+
+Install the research extra. `mqd.ambiguity.incidence` extracts the measured parity matrix, and `affine_ambiguity(observation,logical)` returns the rank of the observation, its affine fiber dimension and the dimension of the possible cut signatures. Restrict the rows for a local observation, or both matrices' columns when the allowed error support is known.
+
+```python
+import numpy as np
+from mqd.ambiguity import HomologyPosterior
+from mqd.codes import toric_code
+from mqd.correlated import ParityNoise
+
+code = toric_code(3)
+noise = ParityNoise(np.full(code.qubits, 0.055), ())
+posterior = HomologyPosterior.build(code.x, noise, sites=(0, 1))
+logical_mass = posterior.distribution(np.array([True, True]))
+```
+
+The distribution uses raw cut coordinates in little-endian index order. For one fixed full syndrome, XOR each index with the reference chain's cut label to express the class relative to that chain. `build` with no sites argument keeps the full detector vector. Pass that table plus a complete fallback label array to `commitment_risk`. For each measured syndrome use `mqd.ambiguity.bit_labels` to index the fallback array. Supply boolean observation masks and values on the full detector grid. The oracle rejects an unrepresented fallback prediction for a reachable or shifted syndrome. It is an offline reference limited by the projected bit budget.
+
+Build `mqd.commitment.ExchangeGuard` with positive physical edge costs and an integer guard radius on a closed measured graph. Supply one syndrome row and proposed edge index per query to `accepts`. The check uses the observed pair, empty guard, worst-case exchange margin and all-shortest-path support class. Its minimum-cost guarantee requires the same costs in the reference fallback. Apply a relative support certificate directly when studying boundaries. [Theory](../research/v05/theory.md) · [Oracle and guard benchmarks](../benchmarks/v05_oracle/)

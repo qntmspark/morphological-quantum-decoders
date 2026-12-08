@@ -1,0 +1,384 @@
+[
+  {
+    "name": "toric_independent_local",
+    "geometry": "toric",
+    "noise": "independent",
+    "footprint": "local",
+    "sites": [
+      0,
+      1
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.6593234272158099,
+      0.14332213154350293,
+      0.14332213154350296,
+      0.054032309697184096
+    ],
+    "reference_chain": [
+      0
+    ],
+    "alternative": [
+      1,
+      2
+    ],
+    "observation_rank": 2,
+    "solution_dimension": 16,
+    "signature_dimension": 2,
+    "commit": {
+      "mass": 0.06053411774024995,
+      "defer_failure": 0.17571199471152577,
+      "commit_failure": 0.28732877036818494,
+      "harmful": 0.1567201468904416,
+      "beneficial": 0.0451033712337825,
+      "excess": 0.11161677565665909
+    },
+    "alternative_commit": {
+      "mass": 0.06053411774024995,
+      "defer_failure": 0.17571199471152577,
+      "commit_failure": 0.8396291873618325,
+      "harmful": 0.7392613658777755,
+      "beneficial": 0.07534417322746853,
+      "excess": 0.6639171926503069
+    }
+  },
+  {
+    "name": "toric_independent_full",
+    "geometry": "toric",
+    "noise": "independent",
+    "footprint": "full",
+    "sites": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.9425307453267583,
+      0.05597231203437298,
+      0.0013119467352621051,
+      0.00018499590360669086
+    ],
+    "reference_chain": [
+      0
+    ],
+    "alternative": [
+      1,
+      2
+    ],
+    "observation_rank": 8,
+    "solution_dimension": 10,
+    "signature_dimension": 2,
+    "commit": {
+      "mass": 0.022460295347474738,
+      "defer_failure": 0.05746925467324171,
+      "commit_failure": 0.05746925467324171,
+      "harmful": 0.0,
+      "beneficial": 0.0,
+      "excess": 0.0
+    },
+    "alternative_commit": {
+      "mass": 0.022460295347474738,
+      "defer_failure": 0.05746925467324171,
+      "commit_failure": 0.944027687965627,
+      "harmful": 0.9425307453267583,
+      "beneficial": 0.05597231203437298,
+      "excess": 0.8865584332923853
+    }
+  },
+  {
+    "name": "toric_correlated_local",
+    "geometry": "toric",
+    "noise": "correlated",
+    "footprint": "local",
+    "sites": [
+      0,
+      1
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.6249060488983335,
+      0.12198490324041392,
+      0.20396462912128543,
+      0.04914441873996715
+    ],
+    "reference_chain": [
+      0
+    ],
+    "alternative": [
+      1,
+      2
+    ],
+    "observation_rank": 2,
+    "solution_dimension": 16,
+    "signature_dimension": 2,
+    "commit": {
+      "mass": 0.07420434701553713,
+      "defer_failure": 0.26719560898200956,
+      "commit_failure": 0.2780773202852146,
+      "harmful": 0.03515817032443579,
+      "beneficial": 0.024276459021230906,
+      "excess": 0.010881711303204887
+    },
+    "alternative_commit": {
+      "mass": 0.07420434701553713,
+      "defer_failure": 0.26719560898200956,
+      "commit_failure": 0.8511652302075517,
+      "harmful": 0.7328043910179904,
+      "beneficial": 0.14883476979244828,
+      "excess": 0.5839696212255422
+    }
+  },
+  {
+    "name": "toric_correlated_full",
+    "geometry": "toric",
+    "noise": "correlated",
+    "footprint": "full",
+    "sites": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.9373514370233383,
+      0.06105174682290962,
+      0.0013959612386519812,
+      0.0002008549151001006
+    ],
+    "reference_chain": [
+      0
+    ],
+    "alternative": [
+      1,
+      2
+    ],
+    "observation_rank": 8,
+    "solution_dimension": 10,
+    "signature_dimension": 2,
+    "commit": {
+      "mass": 0.02057952864747556,
+      "defer_failure": 0.06264856297666166,
+      "commit_failure": 0.06264856297666166,
+      "harmful": 0.0,
+      "beneficial": 0.0,
+      "excess": 0.0
+    },
+    "alternative_commit": {
+      "mass": 0.02057952864747556,
+      "defer_failure": 0.06264856297666166,
+      "commit_failure": 0.9389482531770904,
+      "harmful": 0.9373514370233383,
+      "beneficial": 0.06105174682290962,
+      "excess": 0.8762996902004287
+    }
+  },
+  {
+    "name": "planar_independent_local",
+    "geometry": "planar",
+    "noise": "independent",
+    "footprint": "local",
+    "sites": [
+      0,
+      1
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.8194970249568693,
+      0.18050297504313065
+    ],
+    "reference_chain": [
+      1
+    ],
+    "alternative": [
+      0,
+      2
+    ],
+    "observation_rank": 2,
+    "solution_dimension": 11,
+    "signature_dimension": 1,
+    "commit": {
+      "mass": 0.05437110249999997,
+      "defer_failure": 0.15929614873622322,
+      "commit_failure": 0.1633279147916218,
+      "harmful": 0.04595486403782015,
+      "beneficial": 0.041923097982421574,
+      "excess": 0.004031766055398574
+    },
+    "alternative_commit": {
+      "mass": 0.05437110249999997,
+      "defer_failure": 0.15929614873622322,
+      "commit_failure": 0.8366720852083781,
+      "harmful": 0.7947489872259565,
+      "beneficial": 0.11737305075380172,
+      "excess": 0.6773759364721548
+    }
+  },
+  {
+    "name": "planar_independent_full",
+    "geometry": "planar",
+    "noise": "independent",
+    "footprint": "full",
+    "sites": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.938282264535152,
+      0.06171773546484814
+    ],
+    "reference_chain": [
+      1
+    ],
+    "alternative": [
+      0,
+      2
+    ],
+    "observation_rank": 6,
+    "solution_dimension": 7,
+    "signature_dimension": 1,
+    "commit": {
+      "mass": 0.029870678444869292,
+      "defer_failure": 0.061717735464848045,
+      "commit_failure": 0.061717735464848045,
+      "harmful": 0.0,
+      "beneficial": 0.0,
+      "excess": 0.0
+    },
+    "alternative_commit": {
+      "mass": 0.029870678444869292,
+      "defer_failure": 0.061717735464848045,
+      "commit_failure": 0.9382822645351518,
+      "harmful": 0.938282264535152,
+      "beneficial": 0.06171773546484814,
+      "excess": 0.8765645290703038
+    }
+  },
+  {
+    "name": "planar_correlated_local",
+    "geometry": "planar",
+    "noise": "correlated",
+    "footprint": "local",
+    "sites": [
+      0,
+      1
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.6746061189265461,
+      0.3253938810734539
+    ],
+    "reference_chain": [
+      1
+    ],
+    "alternative": [
+      0,
+      2
+    ],
+    "observation_rank": 2,
+    "solution_dimension": 11,
+    "signature_dimension": 1,
+    "commit": {
+      "mass": 0.06249798513199996,
+      "defer_failure": 0.19470397526245442,
+      "commit_failure": 0.19470397526245442,
+      "harmful": 0.0,
+      "beneficial": 0.0,
+      "excess": 0.0
+    },
+    "alternative_commit": {
+      "mass": 0.06249798513199996,
+      "defer_failure": 0.19470397526245442,
+      "commit_failure": 0.8052960247375456,
+      "harmful": 0.8052960247375456,
+      "beneficial": 0.19470397526245448,
+      "excess": 0.6105920494750912
+    }
+  },
+  {
+    "name": "planar_correlated_full",
+    "geometry": "planar",
+    "noise": "correlated",
+    "footprint": "full",
+    "sites": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "observation": [
+      0,
+      1
+    ],
+    "class_mass": [
+      0.9335489829355399,
+      0.06645101706446005
+    ],
+    "reference_chain": [
+      1
+    ],
+    "alternative": [
+      0,
+      2
+    ],
+    "observation_rank": 6,
+    "solution_dimension": 7,
+    "signature_dimension": 1,
+    "commit": {
+      "mass": 0.027867554319296512,
+      "defer_failure": 0.0664510170644601,
+      "commit_failure": 0.0664510170644601,
+      "harmful": 0.0,
+      "beneficial": 0.0,
+      "excess": 0.0
+    },
+    "alternative_commit": {
+      "mass": 0.027867554319296512,
+      "defer_failure": 0.0664510170644601,
+      "commit_failure": 0.9335489829355399,
+      "harmful": 0.9335489829355399,
+      "beneficial": 0.06645101706446005,
+      "excess": 0.8670979658710798
+    }
+  }
+]
