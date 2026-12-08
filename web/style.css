@@ -140,6 +140,21 @@ td.num {font-family:var(--mono); text-align:right}
 .wave-inspection,.example-summary {font-size:.79rem; line-height:1.5; color:var(--muted); margin-block:.6rem}
 .wave-inspection ul {max-height:13rem; overflow:auto; margin:.35rem 0; padding-left:1.1rem}
 .wave-inspection strong {color:var(--amber)}
+.confidence-chart {display:block;width:100%;height:auto;min-height:155px}
+.confidence-chart text {fill:var(--muted);font:11px var(--mono)}
+.v04-toolbar {display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin-bottom:1rem}
+.v04-toolbar label {min-width:10rem;flex:1}
+.v04-toolbar .button {flex:none}
+.v04-legend {display:flex;gap:.85rem;flex-wrap:wrap;margin:.85rem 0 1.25rem;color:var(--muted);font-size:.76rem}
+.v04-legend i {display:inline-block;width:1.4rem;height:3px;vertical-align:middle;margin-right:.3rem}
+.snapshot-tools {align-items:center;margin-top:1rem}
+.snapshot-tools span {font:.75rem var(--mono);color:var(--muted)}
+.stream-pane {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media (max-width:710px) {
+  .stream-pane {grid-template-columns:minmax(0,1fr)}
+  .v04-toolbar {gap:.65rem}
+  .v04-toolbar label {min-width:8rem}
+}
 @media (max-width:1040px) {
   .shell {width:calc(100% - 44px)} .masthead-inner {gap:1rem}
   .lab {grid-template-columns:190px minmax(0,1fr)} .inspector {grid-column:1/-1}
@@ -165,3 +180,5 @@ td.num {font-family:var(--mono); text-align:right}
   .footer {font-size:.75rem}
 }
 @media (prefers-reduced-motion:reduce) {* {scroll-behavior:auto!important}}
+.v04-method { margin-top: 1rem; }
+.v04-method summary { cursor: pointer; font-weight: 650; }

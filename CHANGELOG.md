@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-07
+
+- Generalized relative support certificates and added adversarial recovery envelopes and bounded component probes.
+- Added controlled-marginal correlated faults, graphlike generator matching, exact patch posteriors and a paired confidence holdout.
+- Added causal phenomenological and Stim windows, matched field and workload measurements, archival figures, and three interactive research views.
+- Retained earlier release data and documented the null nonlinear comparison and current publication evidence.
+
 ## 0.3.0 — 2026-12-07
 
 - Characterized and archived the v0.2 winding failures and the low-noise expansion.

@@ -75,12 +75,38 @@ def check(url, channel):
         expect(page.get_by_role("heading",name="Detector spacetime")).to_be_visible()
         page.get_by_role("button",name="Fallback edges shown").click()
         expect(page.get_by_role("button",name="Fallback edges hidden")).to_be_visible()
+        page.get_by_role("link", name="Research", exact=True).click()
+        page.get_by_role("link", name=re.compile("Reliability and risk versus coverage")).click()
+        expect(page.get_by_text(re.compile(r"6,144 paired physical trials"))).to_be_visible()
+        expect(page.get_by_role("row", name=re.compile(r"Nonlinear field.*826.*39,094"))).to_be_visible()
+        page.get_by_label("Commit probability").select_option("0.93")
+        expect(page.get_by_role("row", name=re.compile(r"Nonlinear field.*728.*43,978"))).to_be_visible()
+        with page.expect_download() as event:
+            page.get_by_role("link", name="Download risk and workload").click()
+        assert "threshold" in event.value.path().read_text(encoding="utf-8").splitlines()[0]
+        page.get_by_role("link", name="Inspect the fields").click()
+        expect(page.locator("#path-status")).to_contain_text("Step 12")
+        page.get_by_role("combobox", name="Field", exact=True).select_option("inhibition")
+        page.get_by_role("button", name="Play fields").click()
+        page.get_by_role("button", name="Pause fields").click()
+        page.get_by_text("Model equations and parameters", exact=True).click()
+        expect(page.locator("main math")).to_be_visible()
         page.set_viewport_size({"width":390,"height":844})
+        for route, title in (("confidence", "Recovery confidence"), ("pathways", "Competing pathways"),
+                             ("streaming", "Causal spacetime")):
+            page.goto(url.rstrip("/")+"/#"+route)
+            expect(page.get_by_role("heading", name=title, exact=True)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.get_by_role("combobox", name="Decision delay").select_option("1")
+        expect(page.locator("#stream-status")).to_contain_text("Committed row")
+        page.get_by_role("slider", name="Acquisition step").press("End")
+        expect(page.locator("#stream-status")).to_contain_text("Perfect terminal readout")
+        expect(page.locator("#stream-status")).to_contain_text("Final logical prediction")
         page.get_by_role("link", name="Laboratory", exact=True).click()
         expect(page.get_by_role("heading", name="Decoder laboratory")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors, errors
-        print("Home, animation, both witness replays, tagged spacetime, exports, planar mode, atlases, detector graph, benchmarks, mobile, and console passed.")
+        print("Home, witnesses, atlases, detector graphs, calibrated risk, causal trace, MathML, downloads, mobile, and console passed.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+component_size,cap,oversize_witness_sites,max_expanded,mean_probe_ns
+32,4,5,4,5934.375
+256,4,5,4,5200.390625
+4096,4,5,4,4212.3779296875

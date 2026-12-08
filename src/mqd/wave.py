@@ -229,7 +229,10 @@ class TaggedDecoder:
 
         decisions = []
         singletons = set()
-        for group in nearby_components(close):
+        for group, oversized in self._components(close):
+            if oversized:
+                decisions.append(Decision(group, (), (), "component cap witnessed"))
+                continue
             if len(group) == 1:
                 singletons.add(group[0])
                 continue
@@ -259,6 +262,10 @@ class TaggedDecoder:
             elif nearest.get(v) != u:
                 decisions.append(Decision((u,), (), (), "nonreciprocal partner"))
         return decisions, fronts
+
+    def _components(self, neighbors):
+        for group in nearby_components(neighbors):
+            yield group, False
 
     def decode(self, syndromes: Bits, fields: NDArray | None = None) -> DecodeResult:
         if syndromes.ndim != 2 or syndromes.shape[1] != self.graph.nodes:

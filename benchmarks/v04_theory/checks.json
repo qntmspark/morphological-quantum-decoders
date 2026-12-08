@@ -1,0 +1,7 @@
+{
+  "planar": {
+    "single_boundary_edge": true,
+    "opposite_boundaries_same_row": false
+  },
+  "spacetime_sample_support": true
+}

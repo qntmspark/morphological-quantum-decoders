@@ -1,5 +1,6 @@
 import {mountLab,methodNames} from "./lab.mjs";
 import {conditionalAtlas,detectorExplorer,exactExplorer} from "./research-v03.mjs";
+import {confidenceView,pathwayView,streamingView} from "./research-v04.mjs";
 
 const main = document.querySelector("main");
 const repository = "https://github.com/qntmspark/morphological-quantum-decoders";
@@ -40,7 +41,7 @@ function home(root) {
       </div>
     </section>
     <section class="band" aria-label="Research result">
-      <b>v0.3 result</b><p>Tagged recovery corrects every distance-five trial through two faults. Explore the twenty winding failures that motivated the new certificate.</p><a href="#failures">Open the failure explorer <span aria-hidden="true">↗</span></a>
+      <b>v0.4 result</b><p>The matched nonlinear gate changed a few decisions on correlated noise. Matching with known fault generators retained the lower logical error rate.</p><a href="#confidence">Inspect calibration <span aria-hidden="true">↗</span></a>
     </section>
     <section class="index-section">
       <div class="section-head"><h2>Explore the research</h2></div>
@@ -264,6 +265,11 @@ const content = {
     <h2>Soft matching</h2><p>Python experiments discount edge costs according to the two endpoint concentrations before solving matching. The correction comes from one global solve. The field scores are heuristic and have no calibrated likelihood interpretation.</p>
     <p><a href="${repository}/blob/main/docs/design.md">Geometry, chain algebra and update schedule ↗</a></p>`],
   notes:["Research notes","Exact counterexamples, reproduced results and open questions.",`
+    <h2>Correlated noise and confidence</h2><p><a href="#confidence">Reliability and risk versus coverage →</a> ·
+    <a href="#pathways">Replay competing pathway fields →</a> · <a href="#streaming">Inspect causal windows →</a></p>
+    <p><a href="https://github.com/qntmspark/morphological-quantum-decoders/blob/main/docs/v04-theory.md">Read the relative support criterion ↗</a> ·
+    <a href="./data/v04_theory/results.csv" download>Download adaptive radii and winding counterexamples</a></p>
+    <p><a href="${repository}/blob/main/docs/v04-report.md">v0.4 report and publication evidence ↗</a></p>
     <h2>Topology-aware recovery</h2><p><a href="#failures">Inspect all twenty winding failures →</a> · <a href="#conditioned">Compare the matched excitation fields →</a> · <a href="#detectors">Explore a Stim detector trajectory →</a></p>
     <h2>A two-fault counterexample</h2><p>Two horizontal faults on a distance-five torus produce four defects. The adjacent rule chooses the edge between the two inner defects. Diffusion closes the remaining route across the periodic seam, creating a recovery that differs from MWPM by a winding loop.</p>
     <p><a href="?witness=1#laboratory">Replay the exact witness in the lab →</a> · <a href="./data/holdout/witness.json" download>Download witness JSON</a></p>
@@ -297,7 +303,8 @@ function route() {
   } else {
     const views={home:[home,""],laboratory:[mountLab,"Laboratory"],atlas:[atlas,"Atlas"],benchmarks:[benchmarks,"Benchmarks"],
       failures:[exactExplorer,"Failure explorer"],conditioned:[conditionalAtlas,"Syndrome-conditioned atlas"],
-      detectors:[detectorExplorer,"Detector spacetime"]};
+      detectors:[detectorExplorer,"Detector spacetime"],confidence:[confidenceView,"Recovery confidence"],
+      pathways:[pathwayView,"Competing pathways"],streaming:[streamingView,"Causal spacetime"]};
     const [view,name]=views[path]||views.home;
     title=name;cleanup=view(main)||(()=>{});
   }

@@ -18,6 +18,12 @@ STUDIES = {
     "v03_atlas": "v03_atlas",
     "v03_profile": "v03_profile",
     "v03_detectors": "v03_detectors",
+    "v04_confidence": "v04_confidence",
+    "v04_stream": "v04_stream",
+    "v04_atlas": "v04_atlas",
+    "v04_beliefs": "v04_beliefs",
+    "v04_figures": "v04_figures",
+    "v04_theory": "v04_theory",
 }
 
 
@@ -30,7 +36,8 @@ def build_site(repo: Path, destination: Path) -> Path:
         raise ValueError("the output folder must be outside the web source folder")
     destination.mkdir(parents=True, exist_ok=True)
     for filename in (
-        "index.html","style.css","app.mjs","lab.mjs","engine.mjs","worker.mjs","wave.mjs","research-v03.mjs",
+        "index.html","style.css","app.mjs","lab.mjs","engine.mjs","worker.mjs","wave.mjs",
+        "research-v03.mjs","research-v04.mjs",
     ):
         copy2(public / filename, destination / filename)
     for name, directory in STUDIES.items():

@@ -1,0 +1,21 @@
+model,distance,weight,minimum_radius,returned_radius,assessment,syndrome_clear,logical
+toric,7,2,0,1,accepted,1,0
+toric,7,2,1,1,accepted,1,0
+toric,7,2,2,2,nontrivial relative cycle,0,
+toric,7,2,2,2,nontrivial relative cycle,0,
+complement_counterexample,7,5,0,1,accepted,1,1
+toric,9,3,0,1,accepted,1,0
+toric,9,3,1,1,accepted,1,0
+toric,9,3,2,2,accepted,1,0
+toric,9,3,3,3,nontrivial relative cycle,0,
+complement_counterexample,9,6,0,1,accepted,1,1
+toric,11,4,0,2,accepted,1,0
+toric,11,4,1,2,accepted,1,0
+toric,11,4,2,2,accepted,1,0
+toric,11,4,4,4,nontrivial relative cycle,0,
+complement_counterexample,11,7,0,2,accepted,1,1
+toric,15,6,0,3,accepted,1,0
+toric,15,6,1,3,accepted,1,0
+toric,15,6,2,3,accepted,1,0
+toric,15,6,6,6,nontrivial relative cycle,0,
+complement_counterexample,15,9,0,3,accepted,1,1

@@ -1,0 +1,11 @@
+{
+  "shots": 6144,
+  "nonlinear_only": 1,
+  "linear_only": 5,
+  "difference": -0.0006510416666666666,
+  "interval": [
+    -0.0020743107753299498,
+    0.0008177464465809331
+  ],
+  "exact_mcnemar_p": 0.21875
+}

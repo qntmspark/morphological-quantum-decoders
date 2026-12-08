@@ -1,6 +1,6 @@
 # Morphological Quantum Decoders
 
-[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [v0.3 research report](docs/v03-report.md) · [Experiment ledger](docs/v03-ledger.md) · [Literature review](docs/literature.md)
+[Launch the interactive laboratory](https://qntmspark.github.io/morphological-quantum-decoders/) · [v0.4 research report](docs/v04-report.md) · [Experiment ledger](docs/v04-ledger.md) · [Evidence matrix](docs/v04-evidence.md) · [Literature review](docs/literature.md)
 
 ![Numerical Gray–Scott concentrations and a curling FitzHugh–Nagumo front on periodic grids](benchmarks/morphology/banner.png)
 
@@ -31,9 +31,15 @@ python scripts/run_online.py runs/online/results.csv
 python scripts/run_stim.py runs/stim/results.csv
 ```
 
-Each command that writes an experiment requires a fresh destination. The [v0.3 ledger](docs/v03-ledger.md) gives the new scripts and archived outputs. Commands for loading a syndrome, replaying a correction, and scoring the logical residual are in the [Python API guide](docs/api.md).
+Each command that writes an experiment requires a fresh destination. The [v0.4 ledger](docs/v04-ledger.md) gives the current scripts and archived outputs. The [v0.3 ledger](docs/v03-ledger.md) remains available. Commands for loading a syndrome, replaying a correction, and scoring the logical residual are in the [Python API guide](docs/api.md).
 
 ## What the experiments found
+
+- **Matched nonlinear confidence did not establish a logical advantage.** On three-edge correlated faults, nonlinear and linear gating failed on 826 and 830 of 6,144 paired trials. The 95% paired difference interval spans −0.207 to +0.082 percentage points. [Primary comparison](benchmarks/v04_confidence/primary.json)
+- **Modeling correlated fault generators improved the matching reference.** Its 559 failures compare with 1,276 for marginal MWPM on the same strings cell. The nonlinear gate reduced matching endpoints by 34.7% versus generator MWPM, while increasing failures and wall-clock cost. [Confidence and workload](benchmarks/v04_figures/confidence-and-streaming.svg)
+- **Causal windows commit after a fixed lag.** The lab replays recorded arrivals and commitments. On matched Stim shots, the delayed window prototype trailed offline correlated matching. [Causal comparison](docs/v04-report.md#causal-windows-and-simulated-circuits)
+
+### Preserved v0.3 findings
 
 - **v0.3 certified tagged recovery fixes the exact weight-two failure.** It clears the syndrome and returns the correct logical class on every distance-five fault through weight two, with no matching fallback. At weight three, its hybrid has 100 logical failures across 19,600 cases, versus 1,440 for the original diffusion hybrid. [Exact results](benchmarks/v03_exact/results.csv)
 - **The holdout did not establish a matching advantage.** In the primary comparison, the certified hybrid recorded 11 failures versus 7 for MWPM in 1,536 paired trials. The paired difference interval includes zero. [Frozen protocol](docs/v03-protocol.md) · [Primary result](benchmarks/v03_holdout/primary.json)
@@ -57,7 +63,7 @@ The [v0.1.0 baseline](https://github.com/qntmspark/morphological-quantum-decoder
 | Atlas, field descriptors and recovery comparisons | [Atlas CSV](benchmarks/morphology/atlas.csv) and [atlas settings](configs/atlas.toml) |
 | Browser worker, replay, exact matcher and 3D field surfaces | [Laboratory](https://qntmspark.github.io/morphological-quantum-decoders/#laboratory) |
 
-The browser lab is a single-sector, perfect-readout educational simulator. It supports toric local rules and a capped exact matcher on toric and planar graphs. The Python experiments evaluate larger lattices and noisy readout. Current data support comparisons under the measured protocols. Thresholds, circuit-level local decoding and asymptotic resource advantages are open.
+The browser lab is a single-sector, perfect-readout educational simulator. It supports toric local rules and a capped exact matcher on toric and planar graphs. The Python experiments evaluate larger lattices and noisy readout. Current data support comparisons under the measured protocols. Thresholds, fully distributed circuit-level decoding and asymptotic resource advantages are open.
 
 ## Contribute or cite
 

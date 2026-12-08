@@ -67,3 +67,11 @@ np.testing.assert_array_equal(guarded, same_policy)
 ```
 
 The first-arrival predecessor DAG is recorded per origin. `Decision` reports the proposed alternatives, selected edges, and reason for rejection. `mqd.excitation.ExcitableTaggedDecoder` couples the same recovery policy to an experimental matched field treatment. `mqd.detectors.DetectorWavePredecoder` accepts a PyMatching DEM graph and runs an offline comparison with a direct-boundary guard. The [certificate proof](v03-topology.md) states what these checks establish.
+
+## Correlated confidence and causal windows
+
+Install the research extra for SciPy and Stim. `mqd.correlated.controlled_strings(code, marginal, length=3)` creates the matched-marginal X-noise object. Use its `sample(rng, shots)` to produce a boolean edge array and `exact_marginals()` to inspect the design. Pass the resulting model and the sector graph to `GeneratorMatching` for a graphlike known-noise reference. `predict(syndromes)` returns per-shot logical parity and `verify(syndromes, predictions)` replays its selected mechanisms.
+
+Build `mqd.confidence.PatchPosterior.build(graph, model, edge)` once per queried edge and pass complete measured syndrome rows to `infer`. It indexes only the observed detector subset and returns the probability of that physical edge. `mqd.envelope.adaptive_envelope` returns a correction, attempted support, radius and reason. Its support certificate is conditional on physical error support.
+
+For toric phenomenological increments use `mqd.streaming.RollingDecoder(graph, p, q, shots, lag=3)`. Call `observe(row)` on bool arrays of shape `(shots, detectors)`. The optional returned commit has the retired time, arrival, data edges and forward measurement flips. Only after acquisition call `finalize(perfect_increment)` for logical parity. For a static Stim matching graph, `mqd.circuit_stream.CircuitRolling` declares the successive detector index groups; pass each measured slice to `observe` and use `finalize()` after the scheduled rows. The latter takes no extra readout. [Reproduction ledger](v04-ledger.md)

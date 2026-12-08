@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "morphological-quantum-decoders"
-version = "0.3.0"
+version = "0.4.0"
 description = "Reproducible numerical testbed for morphology-inspired topological QEC decoding"
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ dependencies = ["numpy>=2,<3", "pymatching>=2.2,<3"]
 [project.optional-dependencies]
 plot = ["matplotlib>=3.8,<4"]
 test = ["pytest>=8,<10"]
-research = ["matplotlib>=3.8,<4", "scipy>=1.14,<2", "stim>=1.15,<2"]
+research = ["matplotlib>=3.8,<4", "scipy>=1.14,<2", "stim>=1.15,<2", "pymatching>=2.3,<3"]
 browser = ["playwright>=1.50,<2"]
 
 [project.urls]
