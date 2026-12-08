@@ -1,0 +1,195 @@
+\documentclass[aps,pra,reprint,floatfix,amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{needspace}
+
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\MWPM}{\mathrm{MWPM}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ceiling}[1]{\left\lceil#1\right\rceil}
+\newcommand{\flooring}[1]{\left\lfloor#1\right\rfloor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\begin{document}
+\raggedbottom
+\title{Sharp Locality Bounds and Logical Failure Multiplicities in Toric-Code Predecoding}
+\author{Author details pending confirmation}
+\thanks{Author identities, affiliations, roles, and declarations are pending confirmation.}
+\noaffiliation
+
+\begin{abstract}
+An adjacent-pair predecoder removes two defects before minimum-weight perfect matching. We determine how much of the syndrome this step must observe to preserve logical recovery on an odd square torus with perfect measurements and uniform edge costs. At distance \(d=2m+1\), the sharp symmetric isolation radii for correction through weight \(m\), preservation of the leading logical failure coefficient, and preservation of minimum matching cost on every syndrome are \(\flooring{m/2}\), \(\ceiling{m/2}\), and \(m\), respectively. We derive the exact first failing weight for a cap on disjoint commitments. At the intermediate radius for odd \(m=2a-1\), \(a\ge2\), mandatory commitment adds \(2d^2(4a+2)\) failures at weight \(m+1\), caused by one bent arm or two opposed transverse arms. For a trusted matching budget \(1\le B<d\), a static outgoing-cost certificate needs exactly \(\ceiling{(B+1)^2/2}\) detector readings. A separate exchange theorem characterizes the minimum static masks that force a retained pair among all budget-feasible syndromes. Exact matching, fault enumeration, and binary optimization check the finite counts.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A classical decoder turns defects measured in a topological quantum memory into a recovery chain~\cite{dennis,sparse}. A local predecoder can remove adjacent defects before matching, reducing the syndrome passed to the global solver. Smith, Brown, and Bartlett studied this strategy with an adjustable isolation radius and used spaced deletions from a winding fault to analyze its low-noise behavior~\cite{smith}. Adaptive predecoders also use detector geometry to reduce matching workload~\cite{promatch}. At fixed distance, preserving the first failing weight need not preserve the number of faults at that weight. The distinction determines what a locality guarantee says about logical reliability.
+
+Exact solvers exploit locality through sparse search, decomposition, and parallel primal and dual updates~\cite{sparse,fusion,micro}. Beyond Blossom initializes matching with dual-feasible tight edges and allows the continuation to revise those assignments~\cite{beyond}. Neighborhood-restricted matching, clustering, and error-adaptive patch decoders use locality in different stages of recovery~\cite{higgottlocal,bravyihaah,unionfind,adaptive}. Here the local step removes two endpoints and retains the chosen edge in the correction prefix. The suffix solves the reduced syndrome independently.
+
+We study one perfect-readout sector of the square toric code. The first results concern symmetric guards and distinguish correction, the leading failure coefficient, and the full matching optimum. The remaining results separate a closed-form outgoing-cost mask from an exact exchange mask for budget-feasible syndromes.
+
+\section{Mathematical model}\label{sec:model}
+Let \(G_d\) be the nearest-neighbor graph on \(\mathbb Z_d^2\) with \(d=2m+1\ge3\). Each physical edge is independently faulty with probability \(p\). A fault \(E\) is a binary edge set, \(|E|\) is its Hamming weight, and \(S=\partial E\) is its odd-degree vertex set. After recovery \(R\) with \(\partial R=S\), the residual \(E\xor R\) is closed. Its two mod-two seam parities form its winding \(h(E\xor R)\in\mathbb Z_2^2\). A nonzero winding is a logical failure. Each closed chain carrying one coordinate winding has at least \(d\) edges. A chain carrying both has at least \(2d\). At odd \(d\), the weight parity of a closed chain equals the sum of its two seam parities. These facts follow by lifting the constituent walks to the periodic square lattice and counting steps along each coordinate.
+
+Write \(M(S)\) for the least summed metric distance of a perfect matching of the defects. It equals the least physical weight of any chain with boundary \(S\). A chain decomposes into paths pairing the odd vertices and closed walks, so it gives a metric pairing of cost at most its own weight. Shortest paths for a metric pairing, combined by XOR, produce a chain of weight at most the metric cost. These inequalities force equality at an optimum. Geodesics between two fixed vertices on this odd torus have the same seam parities. Different optimal pairings can still differ in winding in general.
+
+Let \(r\) be a nonnegative integer. A physical edge \(uv\) is eligible when both endpoints are defects and every other defect is at distance at least \(r+1\) from each. The decoder chooses vertex-disjoint eligible edges \(A\), then computes an unrestricted minimum chain \(T\) for \(S\xor\partial A\). Its output is \(R=A\xor T\). A simultaneous policy selects \(A\) from the initial syndrome. A sequential policy tests each proposal on the current syndrome and removes its endpoints upon acceptance. A legal policy may defer any eligible edge. A mandatory policy continues while its cap permits another commitment and an eligible disjoint proposal remains. Arbitration resolves competing proposals at radius zero. An accepted pair is never returned to residual matching, although the suffix can traverse a committed physical edge and cancel it in the XOR. Figure~\ref{fig:cycle} shows a failure with no such cancellation.
+
+\begin{figure}[tbp]
+\includegraphics[width=\columnwidth]{01-winding.pdf}
+\caption{\label{fig:cycle}A false commitment on the \(d=7\) torus. Three faulty edges and the committed gap form a four-step row segment. Residual matching takes the shorter three-step complement, so the closed residual winds once. The panels show the same cycle on a periodic row and on an embedded torus.}
+\end{figure}
+
+\section{Three distinct locality guarantees}\label{sec:guards}
+\begin{theorem}[Sharp symmetric radii]\label{thm:radii}
+For \(d=2m+1\), the smallest common symmetric radius that guarantees correction of every fault of weight at most \(m\) under every legal disjoint policy is \(\flooring{m/2}\). The smallest radius that also preserves the leading logical failure coefficient of direct matching is \(\ceiling{m/2}\). The smallest radius preserving minimum recovery weight on every syndrome is \(m\). These guarantees quantify over all optimal suffixes in the model of Sec.~\ref{sec:model}.
+\end{theorem}
+\begin{proposition}[Budget certificate]\label{prop:budget}
+If \(M(S)\le B\) and an eligible pair satisfies \(2(r+1)>B\), its endpoints are paired in every optimum. Removing them decreases \(M\) by exactly one.
+\end{proposition}
+If a matching splits the endpoints, its two outgoing links alone cost at least \(2(r+1)\). Restricting an optimum containing the pair gives a feasible residual matching of cost \(M(S)-1\). Extending a residual optimum by the pair proves the reverse inequality. Several disjoint simultaneous passes therefore certify pairs in the same optimum. In the sequential case update the bound from \(B\) to \(B-i\) after \(i\) removals. No edge cancels when reconstructing from such pairs and a minimum suffix, since cancellation would produce a chain below \(M(S)\).
+
+\paragraph{Correction through weight \(m\).}
+If \(|E|\le m\), then \(M(S)\le m\). The radius \(\flooring{m/2}\) certifies the intended operations, so \(|E\xor R|\le2m<d\). At every smaller radius, two error runs of lengths at least \(r+1\) and total weight \(m\) can flank a one-edge gap on a periodic row. Committing the gap leaves two endpoints whose shorter connection is the complement of the fused path. This witnesses a logical failure at weight \(m\). Section~\ref{sec:cap} gives a construction that also defeats the specified mandatory lexicographic rules.
+
+\paragraph{Leading coefficient.}
+Set \(B=m+1\) in Proposition~\ref{prop:budget}. At radius \(\ceiling{m/2}\) the recovery is minimum for every fault of weight at most \(m+1\). Section~\ref{sec:counts} proves that all direct optima agree on failure at these weights. Its intermediate-radius calculation establishes sharpness for odd \(m\); at even \(m\), the correction witness already proves sharpness.
+
+\paragraph{Cost on every syndrome.}
+The toric metric diameter is \(2m\). If the two endpoints are split, pairing them with each other and pairing their former partners costs at most \(1+2m=d\). At radius \(m\) this is strictly cheaper than the two original links. At radius \(m-1\), take \(u=(0,0)\), \(v=(1,0)\) and two exterior defects \((0,m)\), \((m+1,0)\). A split pairing costs \(2m\), while committing \(uv\) costs \(2m+1\) after completion. The same input is eligible at each smaller radius. These comparisons are summarized in Fig.~\ref{fig:radii}.
+\begin{figure}[tbp]
+\includegraphics[width=\columnwidth]{02-radii.pdf}
+\caption{\label{fig:radii}Smallest symmetric guard for each guarantee. Teal sites belong to the guard and black sites mark the proposed endpoints. Site counts include the endpoints.}
+\end{figure}
+
+\section{Multiple commitments and exact failure order}\label{sec:cap}
+\begin{theorem}[Exact capped failure order]\label{thm:cap}
+For a common radius \(r\) and cap \(K\ge0\), the smallest physical weight that can fail under a legal simultaneous or sequential choice is
+\begin{align}
+ w_* &= \min\left\{m+1,\ \min_{1\le q\le K} w_q\right\},\nonumber\\
+ w_q &= \max\{m+1-q,\ (q+1)(r+1)\}.
+ \label{eq:cap}
+\end{align}
+The inner minimum is omitted for \(K=0\). The ascending physical-edge and ascending sorted-endpoint mandatory policies both attain this order.
+\end{theorem}
+An uncapped policy can take \(K=m\) in Eq.~\eqref{eq:cap}, since \((q+1)(r+1)\ge m+1\) for \(q\ge m\).
+
+To prove the lower bound, overlay \(A\) with an optimal metric pairing of the initial defects and use the standard alternating-component decomposition~\cite{edmonds}. Keep duplicate links as parallel edges. Alternating cycles with \(h\) committed edges have \(h\) matching links, which originally cost at least \(h\), and leave no residual endpoints. On an open alternating path with \(h\ge1\) commitments, rejoin its two terminal defects at a cost at most the original matching links plus \(h\). Count \(q\) committed edges in all nontrivial open paths. Components with no commitments carry their existing link. The metric completion gives a feasible residual pairing, so after including the prefix, \(|A\xor T|\le M(S)+2q\). A failure therefore needs \(|E|\ge m+1-q\). In every nontrivial open path the \(h+1\) matching links go from a committed endpoint to someone other than its committed partner. Each costs at least \(r+1\), and \(M(S)\ge(q+1)(r+1)\) if \(q>0\). Since \(|E|\ge M(S)\), the inner maximum follows. For \(q=0\) the distance bound applies directly.
+
+At a common radius a deleted eligible pair lay outside the exclusion neighborhoods of every other surviving defect. A pair of surviving endpoints therefore cannot become newly eligible after deletion. Sequentially chosen edges form a disjoint subset of the initially eligible edges. At radius zero overlapping proposals may exist, and removing endpoints prevents overlapping commitments.
+
+For tightness when the inner minimum is at most \(m\), choose an attaining \(q\) and place \(q+1\) runs of total length \(w_*\) on one row, each of length at least \(r+1\). Leave single-edge gaps between them. The fused path has length \(w_*+q\ge m+1\), and the uncovered section has length at least two. When \(r\ge1\) the gaps are the only eligible edges. At radius zero place the first one-edge run on the seam, put the first gap from coordinate 0 to 1, and make all but the last run have length one. Ascending edge index and lexicographic order on sorted endpoints select the gaps in turn. When \(w_*=m+1\) a contiguous majority of a row already fails without predecoding. Its defects have separation \(m\), so at \(d=3\) the only proposal agrees with the wrong complement, and at \(d\ge5\) there is no proposal. Thus both specified mandatory policies attain Eq.~\eqref{eq:cap}; arbitrary deferment can raise the first failing order. Figures~\ref{fig:alternating} and \ref{fig:order} illustrate the proof and the dependence on \(K\).
+
+Balancing the two terms of \(w_q\) for fixed \(r\) with no cap gives \(w_*=\frac{r+1}{r+2}m+O_r(1)\). For \(r\ge1\) this agrees with the slope of the phenomenological isolation-radius ansatz in Eq.~(A6) of Ref.~\cite{smith}. The finite cap, exact odd-distance interpolation, and conclusion for every disjoint schedule use the model defined here. The overlapping radius-zero rule in that work has different leading-order behavior.
+
+\begin{figure}[tbp]
+\includegraphics[width=\columnwidth]{03-commitments.pdf}
+\caption{\label{fig:alternating}(a) Overlay on the original defects. Replacing a nontrivial open component leaves two terminals to pair. A cycle leaves none. (b) An attaining \(d=9\), \(r=0\), \(K=2\) fault. Three faulty edges and two commitments fuse into a five-edge arc. Residual matching uses the complementary four-edge arc. The two ends of the drawn row represent the same detector.}
+\end{figure}
+
+\section{Leading logical failure multiplicities}\label{sec:counts}
+Leading-order fault counts for surface codes are closely related to minimum-length logical paths~\cite{regev}. The odd square torus lets us count both the direct leading term and the failures added by predecoding.
+\begin{proposition}[Leading multiplicities]\label{prop:coefficient}
+Direct matching first fails at weight \(m+1\), with coefficient \(2d\binom{d}{m+1}\). For \(m=2a-1\), \(a\ge2\), the common radius \(r=a-1\) leaves that weight unchanged. Every mandatory one-commit policy and every maximal disjoint policy adds \(2d^2(4a+2)\) failures at that weight. Deferment may lower the added count.
+\end{proposition}
+\paragraph{Direct MWPM.}
+At weight \(m+1\) the closed residual of a minimum recovery has weight at most \(2m+2=d+1\). A nonzero winding in only one coordinate has odd weight, and both coordinate windings already require \(2d\). A failing residual therefore has length exactly \(d\) and is one straight row or column. Any cancellation between fault and recovery would reduce the weight by at least two. Hence the fault must be supported on that line. Conversely a strict majority of a winding line is corrected by its shorter complement, which all shortest ways of closing the syndrome must agree with. Projection onto that coordinate reduces the chain problem to a cycle with two possible chains and shows that any optimum uses the cheaper projection. Thus
+\begin{equation}
+ P_{\MWPM}(p)=2d\binom{d}{m+1}p^{m+1}+O(p^{m+2}).
+ \label{eq:direct}
+\end{equation}
+The coefficient counts physical supports, since all faults of the same weight have probability \(p^{m+1}(1-p)^{2d^2-m-1}\).
+
+\paragraph{One commitment below the correction radius.}
+The capped bound gives first failure at weight \(m\). The recovery weight is at most \(m+2\), so the same parity and winding argument confines these first failures to a single line. A false gap causes failure and a true eligible edge leaves a weight-\((m-1)\) residual fault, which is correctable after adding the edge back. For \(a=r+1\), eligibility on the line means that the \(a\) neighbors on both sides of the marked bit have the opposite value. The count of marked faulty-support and gap pairs is \(2d^2\binom{d-2a-1}{m-2a}\) when \(2a\le m\). Some supports admit several bad gaps. A unique-support indicator and a first-mark arbitration sum are given in the Supplemental Material. For multiple commitments, even initial-order failures can bend off a row.
+
+\paragraph{Intermediate radius.}
+Let \(m=2a-1\), \(a\ge2\), and \(r=a-1\). All faults of weight \(2a-1\) or less are corrected. Direct failures at weight \(2a\) have optimum at most \(m\), so the budget certificate preserves their failure. An extra failure requires a split pair in every optimum whenever a single mark is made. The split paths each cost at least \(a\), so a physical support of size \(2a\) must decompose into two shortest arms of length \(a\) to the only other two defects. With two disjoint commitments on this four-defect syndrome the total recovery costs two, which is too short to fail.
+
+Fix a horizontal mark at \(u=(0,0), v=(1,0)\), and lift each arm from its own source. The guard puts their destinations in \(x_L\le0\) and \(x_R\ge1\). Their horizontal span is \(2a+1-(|y_L|+|y_R|)\). A shortest completion can cross the periodic seam relative to these lifts only if one coordinate span reaches \(2a\). If both transverse displacements vanish the physical fault is straight and already counted in Eq.~\eqref{eq:direct}. If they sum in magnitude to one, either arm can make one vertical step of either sign in any of \(a\) positions. There are \(4a\) such faults per mark. A vertical span of \(2a\) requires both arms to be wholly vertical in opposite directions and gives two further faults. No other spans wrap. In these added cases all defect separations besides the marked pair exceed one, so the eligible mark is unique. Summing over \(2d^2\) marks adds \(2d^2(4a+2)\) distinct supports to Eq.~\eqref{eq:direct}. Mandatory arbitration cannot avoid them. At \(d=3\), direct and radius-one recovery give 18 weight-two failures, while radius-zero first-mark counts depend on the edge order (36 or 48 in the two archived schedules). Section~\ref{sec:validation} and Fig.~\ref{fig:count} give independent checks.
+
+\begin{figure}[tbp]
+\includegraphics[width=\columnwidth]{04-coefficient.pdf}
+\caption{\label{fig:count}The upper panels show distance-eleven representatives for a horizontal commitment. Straight majority faults already fail under direct matching. Bent and opposed transverse faults account for the added failures. The lower panel shows the exact distance-seven weight-four counts.}
+\end{figure}
+\begin{figure}[tbp]
+\includegraphics[width=\columnwidth]{05-order.pdf}
+\caption{\label{fig:order}Exact first failure order from Eq.~\eqref{eq:cap} at distances 15 and 33. At small radii the uncapped policy can fail at lower weight than either capped policy. Each curve reaches its baseline at the corresponding correction radius.}
+\end{figure}
+
+\section{Optimal partial-observation certificates}\label{sec:masks}
+Assume \(M(S)\le B\). The mask observes the two candidate endpoints as defects and every other site in the mask as empty. Write \(x_j=\dist(u,j)\) and \(y_j=\dist(v,j)\) for each exterior detector \(j\). The outgoing-cost test accepts the pair when no two distinct unobserved sites can receive its outgoing links at summed cost at most \(B\). The mask outside \(u,v\) must therefore cover the graph with edges
+\[
+  \min(x_i+y_j,x_j+y_i)\le B,\qquad i\ne j.
+\]
+Every such cover certifies acceptance by the outgoing-cost test.
+
+\begin{theorem}[Optimal outgoing-cost masks]\label{thm:masks}
+The two-distance conflict graph has an exact quadratic-time cover algorithm after distances are supplied. On the odd unit torus, for integer \(1\le B\le d-1\), its minimum mask including the endpoints has \(N_{\mathrm{out}}(B)=\ceiling{(B+1)^2/2}\) sites. At the exchange threshold \(B=d\), it has \(N_{\mathrm{out}}(d)=2(m+1)^2-1\) sites.
+\end{theorem}
+For a nonempty unobserved set let \(\alpha=\min x\), \(\beta=\min y\). If \(\alpha+\beta>B\), enlarge it to all sites with \(x_j\ge\alpha\) and \(\alpha+y_j>B\), trying every attained \(\alpha\). Otherwise, both minima must occur at one common site \(z\), since distinct minimizers conflict. The largest set with that common minimum consists of \(z\) and sites with \(x_j+y_z>B\) and \(x_z+y_j>B\). Those other sites have strictly larger distances to both endpoints and satisfy all mutual constraints. Trying all attained thresholds and shared sites exhausts the maximum independent sets, with the empty set as a fallback.
+
+On the odd square torus take \(1\le B\le 2m\). Integer ordinary thresholds require observing a union of balls of radii \(r_u+r_v=B-1\). The smaller ball lies inside the larger when the radii differ. For even \(B=2s\), the balanced radii \((s-1,s)\) yield the single radius-\(s\) ball of size \(1+2s(s+1)\). For odd \(B=2s+1\), the equal-radius union adds one site for each of its \(2s+1\) nonempty rows to a single ball, giving \(2(s+1)^2\). Larger imbalanced balls and the exceptional case cannot beat these sizes, including when the torus wraps; the proof is given in the Supplemental Material. The minimum is
+\begin{equation}
+ N(B)=\ceiling{(B+1)^2/2}, \qquad 1\le B\le 2m.
+ \label{eq:mask}
+\end{equation}
+The two endpoints suffice at \(B=0\), although two occupied endpoints would contradict a true zero budget in the positive-cost model. Taking \(B=m\) or \(B=m+1\) gives the corresponding logical guarantee on masks that are empty off the endpoints. The test with \(B=d\) uses the diameter instead of a bound on \(M(S)\): the exchange that rejoins the candidate costs at most \(d\). Its two radius-\(m\) balls occupy the full row through the endpoints, reducing the count by one relative to the open-lattice formula.
+
+\subsection{Exchange masks for feasible syndromes}
+For distinct exterior sites \(i,j\), define the two-link split and exchange costs
+\begin{align}
+ Q_{ij}&=\min(x_i+y_j,x_j+y_i),\nonumber\\
+ L_{ij}&=c+\dist(i,j),\label{eq:exchange}
+\end{align}
+where \(c=\dist(u,v)\) is realized by the proposed edge.
+\begin{theorem}[Exact exchange masks]\label{thm:exchange}
+Consider a connected positive-cost measured graph without relative boundaries. A static mask forces the pair in every optimum for every compatible syndrome with \(M(S)\le B\) exactly when it covers all pairs with \(Q_{ij}\le B\) and \(Q_{ij}\le L_{ij}\). To guarantee that some optimum uses the pair for each compatible syndrome, replace the second inequality by \(Q_{ij}<L_{ij}\).
+\end{theorem}
+If an optimal matching splits the pair, its two outgoing links cost at least \(Q_{ij}\) and at most \(B\). Under the first test an uncovered pair of partners has \(Q_{ij}>L_{ij}\), so the two-link exchange strictly improves the matching. Under the second test \(Q_{ij}\ge L_{ij}\); an exchange produces an optimum using the pair. Conversely an uncovered conflict gives the compatible syndrome \(\{u,v,i,j\}\), with optimum \(Q_{ij}\le B\). For equality there is a split optimum, and for strict inequality every optimum splits the pair. Because the exact optimum is realized by a physical chain, the four-defect witness also obeys a physical error-cost budget \(B\).
+
+The first graph forces all simultaneously certified disjoint pairs in every optimum. The second also allows simultaneous acceptance of pairs certified on a common initial syndrome. Remove them in any order: previously observed empty sites stay empty, and the trusted budget decreases by \(c\) after each compatible pair. No outgoing conflict can be introduced by either change. This embeds the whole prefix in an optimum. Mere pairwise existence for the initial syndrome, without the static certificate, is insufficient for joint compatibility. On the torus \(L_{ij}\le d\), so setting \(B=d\) characterizes both properties without bounding the total optimum. There one can keep the same diameter test after each deletion. At distance seven the minimum all-syndrome masks have 31 sites under the outgoing diameter test, 28 for every optimum, and 25 for existence of an optimum using the pair. The sharper graph depends on distances between exterior sites, so the quadratic algorithm above does not directly apply.
+
+Theorem~\ref{thm:exchange} concerns pairing constraints. A suffix can erase a physical edge that no optimal matching pairs. For example on the \(d=7\) row take \(u=0,v=1,i=6,j=2\). Pairing \(u,v\) costs four after completion, while the optimal split costs two. The unique geodesic from \(6\) to \(2\) crosses \(uv\), so XOR cancels the commitment and gives the optimum physical cost two. The supplement also gives a residual geodesic tie that changes physical cost after XOR. Pair retention, physical cost, and logical equivalence are separate observations.
+
+\begin{figure}[tbp]
+\includegraphics[width=\columnwidth]{06-masks.pdf}
+\caption{\label{fig:masks}Outgoing-cost masks at distance 13. At budget six, the optimal set is a radius-three ball around one endpoint. At budget seven, the union of two radius-three balls replaces the larger single-ball mask. The exchange graph uses the additional comparison in Eq.~\eqref{eq:exchange}.}
+\end{figure}
+
+In a positive-weight relative graph, measured-to-measured paths exclude unmeasured boundary vertices. They enter the relative problem only as permitted terminal exits. Let \(\lambda_u,\lambda_v\) be the cheapest exits and assume both are available together under the reuse convention. If \(\lambda_u+\lambda_v\le B\), no measured mask passes the outgoing-cost test. Otherwise a site \(j\) must be read empty when \(x_j+\lambda_v\le B\) or \(y_j+\lambda_u\le B\). Apply the distinct-destination test to the remaining measured sites. Unavailable exits have infinite cost. Coupled or capacity-limited exits require additional constraints.
+
+\section{Independent computational validation}\label{sec:validation}
+A standard-library recursive pairing solver and a PyMatching chain reconstruction independently cover 158,243 fault supports through weight \(m\) at distances 3, 5, and 7. The recursive solver retains all optimum seam signatures. The chain verifier tests syndrome closure, and computes winding from the physical correction. At radius zero, weight three and distance seven, the single edge-index rule fails on 126 supports. Sequential endpoint order yields 245 failures, while sequential edge-index order yields 308. There are 294 supports with at least one bad individual mark and 392 marked occurrences. Matching suffix ties do not affect these counts.
+
+For the distance-seven weight-four census, a nontrivial translation has order seven. It cannot fix a four-edge support, so each orbit contains 49 supports. Both implementations cover 73,720 representatives of 3,612,280 faults. The counted failure classes are translation invariant at the two tested radii because the additional failing supports have a unique eligible mark. Radius one gives \(1{,}470\), and radius two and direct MWPM give \(490\). In a separate check at distance eleven, enumeration of pairs of shortest three-step arms around an anchored mark tests the full structured class with both solvers. It verifies 14 extra supports per mark, leading to \(13{,}552\) failures in place of the direct coefficient \(10{,}164\).
+
+Capped witnesses through distance 33 and seeded legal schedules check syndrome closure, winding and tie handling. The seeded schedules sample possible commitments; the proofs quantify over all legal choices. The outgoing-mask calculation covers 304 distance-budget cells, including 18 independent integer programs and 259 brute-force weighted and boundary fixtures. For the exchange theorem, an exact recursive matcher checks all compatible masks and completions at distance three. Binary integer programs through distance 17 compute both exchange-cover numbers. For \(B=m\) and \(B=m+1\), the numerical optima agree with Theorem~\ref{thm:masks} at every distance checked. Equality at general distance, and optimal observations when a suffix may erase a commitment, remain open. OpenAI Codex assisted with designing these checks and implementing the enumeration and figure code.
+
+\section{Implications and limitations}
+The symmetric-radius comparison exposes a failure of exponent-only assessment for odd \(m\): two decoders can first fail at the same weight and differ substantially in the number of failing physical supports. The mask analysis shows how trusted budget information can lower the detector-read count without changing certified behavior. Measurement, communication, and classical runtime have separate costs. Our counts impose no runtime estimate. A decoder that can undo a chosen pair, such as a matching initialization that preserves dual feasibility, can use very different locality rules~\cite{beyond}. Locality results on encoding or state preparation~\cite{bhv}, and effective-distance results for other decoders~\cite{spanning}, do not imply a minimum number of observations for the certificate studied here.
+
+The failure-order results are deterministic for binary edge faults in one sector of the odd torus with uniform costs and perfect measurements. Interpreting support counts as probability coefficients additionally assumes independent equal-rate faults. Correlated circuit-level faults, even distances, and maximum-likelihood decoding of degenerate logical classes fall outside the sharp winding classification. A smaller observation mask measures information used by a particular decision. The present analysis gives no estimate of hardware latency or total communication, and the mask minimality results apply only to the specified static pairing or outgoing-cost criteria.
+
+\section{Conclusion}
+For irreversible adjacent-pair commitments, preservation of correction, leading multiplicity, and global cost has three sharp local thresholds. Exact capped failure order follows from the balance of open-path cost and distance to a winding chain. The intermediate-radius multiplicity is detected by bent and transverse faults that leave the MWPM exponent unchanged. A separate optimization characterizes the least static detector information needed by the outgoing-cost certificate. The checks use independent metric recursion, physical recovery chains, and graph optimization.
+
+\begin{acknowledgments}
+Author contributions, funding, and acknowledgments are pending confirmation.
+\end{acknowledgments}
+
+\section*{Conflicts of Interest}
+An author-confirmed conflict-of-interest statement is pending.
+
+\needspace{8\baselineskip}
+\section*{AI Use Disclosure}
+OpenAI Codex (GPT-6-based; exact tool-build metadata pending confirmation) assisted with mathematical exploration, scientific drafting, literature synthesis, verification code and calculations, and preparation of data-derived figures. The research brief and established references guided this use. Independent computational cross-checks are described in Sec.~\ref{sec:validation}. Each author must independently verify the arguments, numerical outputs, figures, and prose and take responsibility for the final text.
+\needspace{5\baselineskip}
+\section*{Data and code availability}
+The numerical archives, code, and environment constraints are available in \href{https://github.com/qntmspark/morphological-quantum-decoders/tree/v0.7.0}{Morphological Quantum Decoders v0.7.0}. The \href{https://github.com/qntmspark/morphological-quantum-decoders/tree/manuscript-r1/research/manuscript-r1}{manuscript-r1 archive} contains the exchange-cover verifier, its output table, and figure-generation source. All figures use these data or the analytical constructions.
+
+\bibliography{references}
+\end{document}
